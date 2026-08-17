@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Unity
+unity/Slowglass/Library/
+unity/Slowglass/Temp/
+unity/Slowglass/Obj/
+unity/Slowglass/Build/
+unity/Slowglass/Builds/
+unity/Slowglass/Logs/
+unity/Slowglass/UserSettings/
+*.csproj
+*.sln
+*.user

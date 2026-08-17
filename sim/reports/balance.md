@@ -23,7 +23,7 @@ Depth achieved there, `h*` the hours to maturity, and `rate` the marks/hour.
 | Hearth-thyme | hearthfall | 0.70–1.80 | 1.100 | 1.100 | 5.00 | 12.7 | 2 | 2.83 | starter |
 | Roof-lichen | hearthfall | 0.40–1.20 | 0.700 | 0.700 | 7.00 | 285.7 | 5 | 5.25 | advanced |
 | Table-pea | hearthfall | 0.60–1.60 | 0.900 | 0.900 | 6.00 | 8.9 | 3 | 2.26 | starter |
-| Century-fruit | rimewick | 0.05–0.22 | 0.160 | 0.160 | 10.00 | 1624.8 | 1 | 2.35 | deep |
+| Century-fruit | rimewick | 0.05–0.22 | 0.160 | 0.160 | 10.00 | 1250.0 | 1 | 2.35 | deep |
 | Deepwort | rimewick | 0.08–0.35 | 0.200 | 0.200 | 8.00 | 999.9 | 1 | 2.00 | deep |
 | Glacier-glass lichen | rimewick | 0.06–0.30 | 0.140 | 0.140 | 9.00 | 1571.4 | 1 | 2.05 | deep |
 | Rime-moss | rimewick | 0.10–0.45 | 0.250 | 0.250 | 7.00 | 520.0 | 4 | 1.50 | deep |
@@ -190,16 +190,16 @@ can win on marks and still be unable to make what progression is gated behind.
 | all-slow-edge | 12,275 | -14.7% | 7.0 |
 | mono:fen_iris | 10,484 | -27.2% | 6.0 |
 
-**The Rimewick** — best: `all-fast-edge`
+**The Rimewick** — best: `greedy-mono:century_fruit`
 
 | strategy | ⌾ / 60d | vs diversified | D* |
 |---|---|---|---|
-| all-fast-edge | 8,748 | +67.0% | 7.0 |
-| mono:snowbell | 8,492 | +62.1% | 6.0 |
-| mono:deepwort | 7,966 | +52.1% | 8.0 |
-| diversified | 5,238 | — | 8.0 |
-| mono:rime_moss | 3,842 | -26.7% | 7.0 |
-| all-slow-edge | 1,023 | -80.5% | 7.0 |
+| greedy-mono:century_fruit | 10,721 | +3.4% | 10.0 |
+| mono:century_fruit | 10,721 | +3.4% | 10.0 |
+| diversified | 10,373 | — | 10.0 |
+| mono:snowbell | 8,492 | -18.1% | 6.0 |
+| mono:deepwort | 7,966 | -23.2% | 8.0 |
+| all-fast-edge | 7,882 | -24.0% | 7.0 |
 
 **The Weft** — best: `all-fast-edge`
 

@@ -116,7 +116,7 @@ namespace Slowglass.Core
             float t = TemperMath.Clamp01(_k.EvenRainRelaxPerHour * hours);
             float before = TotalGrains();
             for (int i = 0; i < _tau.Length; i++)
-                _tau[i] = TemperMath.Lerp(_tau[i], _k.TauEven(), t);
+                _tau[i] = TemperMath.Lerp(_tau[i], _k.TauEven, t);
             float delta = TotalGrains() - before;
             if (delta > 0f) Received += delta;
             else Spilled += -delta;
@@ -134,16 +134,89 @@ namespace Slowglass.Core
             }
         }
 
-        /// <summary>Directly set a cell — used by the Even Hand charm and by hung
-        /// bells in Bellhollow, both of which are diegetically allowed to cheat
-        /// conservation. The difference is booked, so the ledger still closes.</summary>
-        public void SetCellExact(int cell, float tau)
+        /// <summary>
+        /// Set a cell to an exact temper by taking the difference from the REST OF
+        /// THE BASIN, not from nowhere. Returns how much it managed to move.
+        ///
+        /// This backs the Even Hand charm and Bellhollow's hung bells. The first
+        /// draft of both simply overwrote the cell and booked the difference as
+        /// inflow — which in the Rimewick is +210 grains a day against a
+        /// 1,230-grain budget, i.e. the entire basin, free, in six days.
+        /// Conservation is the load-bearing rule of the economy; nothing may break
+        /// it, least of all a charm.
+        /// </summary>
+        public float SetCellConserving(int cell, float targetTau)
         {
-            tau = TemperMath.Clamp(tau, _k.TauMin, _k.TauMax);
-            float deltaGrains = (tau - _tau[cell]) * _k.GrainsPerTauCell;
-            if (deltaGrains > 0f) Received += deltaGrains;
-            else Spilled += -deltaGrains;
-            _tau[cell] = tau;
+            targetTau = TemperMath.Clamp(targetTau, _k.TauMin, _k.TauMax);
+            float needTau = targetTau - _tau[cell];
+            if (Math.Abs(needTau) < 1e-6f || _tau.Length < 2) return 0f;
+
+            int others = _tau.Length - 1;
+
+            if (needTau > 0f)
+            {
+                // Pull from the rest of the basin, respecting the tau_min floor.
+                float available = 0f;
+                for (int i = 0; i < _tau.Length; i++)
+                    if (i != cell) available += Math.Max(0f, _tau[i] - _k.TauMin);
+
+                float take = Math.Min(needTau, available);
+                if (take <= 0f) return 0f;
+
+                float fraction = take / Math.Max(1e-9f, available);
+                for (int i = 0; i < _tau.Length; i++)
+                    if (i != cell) _tau[i] -= Math.Max(0f, _tau[i] - _k.TauMin) * fraction;
+
+                _tau[cell] += take;
+                return take * _k.GrainsPerTauCell;
+            }
+
+            // Push the surplus outward, spread evenly.
+            float give = -needTau;
+            _tau[cell] -= give;
+            float perOther = give / others;
+            for (int i = 0; i < _tau.Length; i++)
+                if (i != cell) _tau[i] = Math.Min(_k.TauMax, _tau[i] + perOther);
+            return give * _k.GrainsPerTauCell;
+        }
+
+        /// <summary>
+        /// Redistributes temper across a contiguous span of cells, net zero.
+        /// Backs the Hollowbell charm. `strength` &gt; 0 pulls temper toward the
+        /// centre; &lt; 0 pushes it outward.
+        /// </summary>
+        public void RedistributeAround(int centre, int radiusCells, float strength)
+        {
+            int lo = Math.Max(0, centre - radiusCells);
+            int hi = Math.Min(_tau.Length - 1, centre + radiusCells);
+            if (hi <= lo) return;
+
+            float moved = 0f;
+            for (int i = lo; i <= hi; i++)
+            {
+                if (i == centre) continue;
+                float take = Math.Max(0f, _tau[i] - _k.TauMin) * TemperMath.Clamp01(Math.Abs(strength)) * 0.25f;
+                if (strength > 0f) { _tau[i] -= take; moved += take; }
+                else { _tau[i] = Math.Min(_k.TauMax, _tau[i] + take); moved -= take; }
+            }
+            _tau[centre] = TemperMath.Clamp(_tau[centre] + moved, _k.TauMin, _k.TauMax);
+        }
+
+        /// <summary>
+        /// Restores saved temper, ledger included.
+        ///
+        /// Spilled and Received must round-trip alongside the cell values or the
+        /// conservation ledger silently rebases on load, and the valley quietly
+        /// gains or loses time across a save/reload. Callers should check
+        /// LedgerDrift afterwards and refuse a save that drifts.
+        /// </summary>
+        public void RestoreFrom(float[] tau, float spilled, float received)
+        {
+            int n = Math.Min(tau.Length, _tau.Length);
+            for (int i = 0; i < n; i++)
+                _tau[i] = TemperMath.Clamp(tau[i], _k.TauMin, _k.TauMax);
+            Spilled = spilled;
+            Received = received;
         }
 
         // ------------------------------------------------------------- scoring
@@ -178,13 +251,6 @@ namespace Slowglass.Core
             // point rather than a scoring failure.
             return total == 0 ? 1f : (float)satisfied / total;
         }
-    }
-
-    public static class ConstantsExtensions
-    {
-        /// <summary>Even is 1.0 by definition, but reading it through the constants
-        /// keeps the magic number out of the field code.</summary>
-        public static float TauEven(this Constants k) => 1.0f;
     }
 
     /// <summary>

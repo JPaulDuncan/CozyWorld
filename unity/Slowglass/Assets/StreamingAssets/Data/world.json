@@ -1,133 +1,534 @@
 {
   "$schema": "./schema/world.schema.json",
   "_comment": "Weather, ladles, regulators, NPCs, and the Osha correspondence. Grouped because each table is small and they are always loaded together.",
-
   "weather": [
-    { "id": "clear",      "name": "Clear",          "duration_hours": [4, 14],
-      "effect": "none", "params": {} },
-    { "id": "even_rain",  "name": "Even Rain",      "duration_hours": [3, 9],
-      "effect": "relax_toward_even", "params": { "rate_per_hour": 0.08, "target_tau": 1.0 },
+    {
+      "id": "clear",
+      "name": "Clear",
+      "duration_hours": [
+        4,
+        14
+      ],
+      "effect": "none",
+      "params": {}
+    },
+    {
+      "id": "even_rain",
+      "name": "Even Rain",
+      "duration_hours": [
+        3,
+        9
+      ],
+      "effect": "relax_toward_even",
+      "params": {
+        "rate_per_hour": 0.08,
+        "target_tau": 1.0
+      },
       "net_temper_change": 0,
-      "text": "Pulls every cell in the basin toward Even. Injects nothing. A reset button — cozy, welcome, and the standard way to undo a landscaping mistake." },
-    { "id": "chaff_wind", "name": "Chaff Wind",     "duration_hours": [2, 6],
-      "effect": "deposit_chaff", "params": { "grains": [40, 90], "harvestable_fraction": 0.75 },
+      "text": "Pulls every cell in the basin toward Even. Injects nothing. A reset button — cozy, welcome, and the standard way to undo a landscaping mistake."
+    },
+    {
+      "id": "chaff_wind",
+      "name": "Chaff Wind",
+      "duration_hours": [
+        2,
+        6
+      ],
+      "effect": "deposit_chaff",
+      "params": {
+        "grains": [
+          40,
+          90
+        ],
+        "harvestable_fraction": 0.75
+      },
       "net_temper_change": 1,
-      "text": "Free temper drifts in as visible motes and piles into drifts against walls and hollows. The main income event. Learning the wind's shape across the Weft IS the prospecting skill." },
-    { "id": "stillfall",  "name": "Stillfall",      "duration_hours": [6, 14],
-      "effect": "pin_ceiling", "params": { "tau_ceiling": 0.6, "halts_kilns": true },
+      "text": "Free temper drifts in as visible motes and piles into drifts against walls and hollows. The main income event. Learning the wind's shape across the Weft IS the prospecting skill."
+    },
+    {
+      "id": "stillfall",
+      "name": "Stillfall",
+      "duration_hours": [
+        6,
+        14
+      ],
+      "effect": "pin_ceiling",
+      "params": {
+        "tau_ceiling": 0.6,
+        "halts_kilns": true
+      },
       "net_temper_change": 0,
-      "text": "Snow. Basin temper is capped at 0.6 and every kiln goes out. Plant Deep crops, go read, visit the Rimewick." },
-    { "id": "fever_haze", "name": "Fever Haze",     "duration_hours": [3, 5],
-      "effect": "multiply_tau", "params": { "multiplier": 2.2, "rot_after_ripe": true },
+      "text": "Snow. Basin temper is capped at 0.6 and every kiln goes out. Plant Deep crops, go read, visit the Rimewick."
+    },
+    {
+      "id": "fever_haze",
+      "name": "Fever Haze",
+      "duration_hours": [
+        3,
+        5
+      ],
+      "effect": "multiply_tau",
+      "params": {
+        "multiplier": 2.2,
+        "rot_after_ripe": true
+      },
       "net_temper_change": 0,
-      "text": "Everything ripens and then rots. Gentle urgency, never punishment — rot becomes compost, which is a real input." },
-    { "id": "long_even",  "name": "The Long Even",  "duration_hours": [24, 24],
-      "effect": "lock_valley_even", "params": { "tau": 1.0 }, "frequency_per_year": 1,
+      "text": "Everything ripens and then rots. Gentle urgency, never punishment — rot becomes compost, which is a real input."
+    },
+    {
+      "id": "long_even",
+      "name": "The Long Even",
+      "duration_hours": [
+        24,
+        24
+      ],
+      "effect": "lock_valley_even",
+      "params": {
+        "tau": 1.0
+      },
+      "frequency_per_year": 1,
       "net_temper_change": 0,
-      "text": "Once a year the whole valley locks to exactly Even for a day. Every basin's music falls into phase and plays together, in tune, for the only time. Festival. Story beats land here." }
+      "text": "Once a year the whole valley locks to exactly Even for a day. Every basin's music falls into phase and plays together, in tune, for the only time. Festival. Story beats land here."
+    }
   ],
-
   "ladles": [
-    { "id": "cupped_hand",      "tier": 1, "name": "Cupped Hand",         "capacity_grains": 60,  "reach_m": 2.0,  "grain": 0.50, "spill": 0.120, "source": "start" },
-    { "id": "fired_ladle",      "tier": 2, "name": "Fired Ladle",         "capacity_grains": 140, "reach_m": 4.0,  "grain": 0.20, "spill": 0.070, "source": "buy:hearthfall:600" },
-    { "id": "bellmetal_ladle",  "tier": 3, "name": "Bellmetal Ladle",     "capacity_grains": 300, "reach_m": 7.0,  "grain": 0.05, "spill": 0.030, "source": "regard:wen_slate:4+bell_bronze" },
-    { "id": "kilnwrights_ladle","tier": 4, "name": "Kilnwright's Ladle",  "capacity_grains": 550, "reach_m": 12.0, "grain": 0.01, "spill": 0.005, "source": "finale" }
+    {
+      "id": "cupped_hand",
+      "tier": 1,
+      "name": "Cupped Hand",
+      "capacity_grains": 60,
+      "reach_m": 2.0,
+      "grain": 0.5,
+      "spill": 0.12,
+      "source": "start"
+    },
+    {
+      "id": "fired_ladle",
+      "tier": 2,
+      "name": "Fired Ladle",
+      "capacity_grains": 140,
+      "reach_m": 4.0,
+      "grain": 0.2,
+      "spill": 0.07,
+      "source": "buy:hearthfall:600"
+    },
+    {
+      "id": "bellmetal_ladle",
+      "tier": 3,
+      "name": "Bellmetal Ladle",
+      "capacity_grains": 300,
+      "reach_m": 7.0,
+      "grain": 0.05,
+      "spill": 0.03,
+      "source": "regard:wen_slate:4+bell_bronze"
+    },
+    {
+      "id": "kilnwrights_ladle",
+      "tier": 4,
+      "name": "Kilnwright's Ladle",
+      "capacity_grains": 550,
+      "reach_m": 12.0,
+      "grain": 0.01,
+      "spill": 0.005,
+      "source": "finale"
+    }
   ],
   "_ladle_note": "GRAIN (precision) matters more than capacity. A 0.50-grain ladle physically cannot place a crop inside a habitat band 0.17 wide, so whole categories of content are gated behind Tier 2 — a wall that feels like skill acquisition.",
-
   "regulators": [
-    { "id": "hearthstone",   "order": 1, "basin": "hearthfall", "name": "The Hearthstone",
-      "cost_grains": 0,    "cost_goods": [],
-      "reward": { "teaches": "mend", "budget_delta": 0 },
-      "text": "Already working. The tutorial mend is cosmetic — you re-lay a cracked hearth tile and learn the verb." },
-    { "id": "damper",        "order": 2, "basin": "cinderstep", "name": "The Damper",
-      "cost_grains": 400,  "cost_goods": [{"good":"firebrick","qty":6,"min_depth":3.0}],
-      "reward": { "caps_runaway_fever": true, "budget_delta": 600, "charm_slot": true },
-      "text": "Caps the Cinderstep's runaway fever and raises its budget. The first real one." },
-    { "id": "weft_comb",     "order": 3, "basin": "weft",       "name": "The Weft Comb",
-      "cost_grains": 900,  "cost_goods": [{"good":"bell_bronze","qty":1,"min_depth":5.0}],
-      "reward": { "chaff_wind_yield_multiplier": 1.35, "budget_delta": 400 },
-      "text": "+35% Chaff Wind yield valley-wide. The economic turning point — income stops being tight." },
-    { "id": "bellows",       "order": 4, "basin": "sough",      "name": "The Bellows",
-      "cost_grains": 1400, "cost_goods": [{"good":"sough_glass","qty":6,"min_depth":4.0}],
-      "reward": { "unlock_charm": "even_hand", "retune_oscillation": true, "budget_delta": 500 },
-      "text": "Lets you retune the Sough's breath period between 4 and 18 hours. The most expressive tool in the game." },
-    { "id": "rime_governor", "order": 5, "basin": "rimewick",   "name": "The Rime Governor",
-      "cost_grains": 2200, "cost_goods": [{"good":"annealing_glaze","qty":2,"min_depth":6.0}],
-      "reward": { "unlocks_region": "kiln", "budget_delta": 300 },
-      "text": "Opens the Cirque Stair. The Rimewick's budget gain is small on purpose — it is meant to stay poor." },
-    { "id": "great_bell",    "order": 6, "basin": "bellhollow", "name": "The Great Bell",
-      "cost_grains": 2900, "cost_goods": [{"good":"bell_bronze","qty":3,"min_depth":7.0}],
-      "reward": { "permanent_chamber_tau": true, "budget_delta": 800, "charm_slot": true },
-      "text": "Not a machine — a bell. Hang it and each chamber holds a temper you chose, permanently." },
-    { "id": "the_kiln",      "order": 7, "basin": "kiln",       "name": "The Kiln",
-      "cost_grains": 3800, "cost_goods": [{"good":"slowglass_pane","qty":1,"min_depth":7.0},{"good":"annealing_glaze","qty":4,"min_depth":6.0}],
+    {
+      "id": "hearthstone",
+      "order": 1,
+      "basin": "hearthfall",
+      "name": "The Hearthstone",
+      "cost_grains": 0,
+      "cost_goods": [],
+      "reward": {
+        "teaches": "mend",
+        "budget_delta": 0
+      },
+      "text": "Already working. The tutorial mend is cosmetic — you re-lay a cracked hearth tile and learn the verb."
+    },
+    {
+      "id": "damper",
+      "order": 2,
+      "basin": "cinderstep",
+      "name": "The Damper",
+      "cost_grains": 400,
+      "cost_goods": [
+        {
+          "good": "firebrick",
+          "qty": 6,
+          "min_depth": 3.0
+        }
+      ],
+      "reward": {
+        "caps_runaway_fever": true,
+        "budget_delta": 600,
+        "charm_slot": true
+      },
+      "text": "Caps the Cinderstep's runaway fever and raises its budget. The first real one."
+    },
+    {
+      "id": "weft_comb",
+      "order": 3,
+      "basin": "weft",
+      "name": "The Weft Comb",
+      "cost_grains": 900,
+      "cost_goods": [
+        {
+          "good": "bell_bronze",
+          "qty": 1,
+          "min_depth": 5.0
+        }
+      ],
+      "reward": {
+        "chaff_wind_yield_multiplier": 1.35,
+        "budget_delta": 400
+      },
+      "text": "+35% Chaff Wind yield valley-wide. The economic turning point — income stops being tight."
+    },
+    {
+      "id": "bellows",
+      "order": 4,
+      "basin": "sough",
+      "name": "The Bellows",
+      "cost_grains": 1400,
+      "cost_goods": [
+        {
+          "good": "sough_glass",
+          "qty": 6,
+          "min_depth": 4.0
+        }
+      ],
+      "reward": {
+        "unlock_charm": "even_hand",
+        "retune_oscillation": true,
+        "budget_delta": 500
+      },
+      "text": "Lets you retune the Sough's breath period between 4 and 18 hours. The most expressive tool in the game."
+    },
+    {
+      "id": "rime_governor",
+      "order": 5,
+      "basin": "rimewick",
+      "name": "The Rime Governor",
+      "cost_grains": 2200,
+      "cost_goods": [
+        {
+          "good": "annealing_glaze",
+          "qty": 2,
+          "min_depth": 6.0
+        }
+      ],
+      "reward": {
+        "unlocks_region": "kiln",
+        "budget_delta": 300
+      },
+      "text": "Opens the Cirque Stair. The Rimewick's budget gain is small on purpose — it is meant to stay poor."
+    },
+    {
+      "id": "great_bell",
+      "order": 6,
+      "basin": "bellhollow",
+      "name": "The Great Bell",
+      "cost_grains": 2900,
+      "cost_goods": [
+        {
+          "good": "bell_bronze",
+          "qty": 3,
+          "min_depth": 7.0
+        }
+      ],
+      "reward": {
+        "permanent_chamber_tau": true,
+        "budget_delta": 800,
+        "charm_slot": true
+      },
+      "text": "Not a machine — a bell. Hang it and each chamber holds a temper you chose, permanently."
+    },
+    {
+      "id": "the_kiln",
+      "order": 7,
+      "basin": "kiln",
+      "name": "The Kiln",
+      "cost_grains": 3800,
+      "cost_goods": [
+        {
+          "good": "slowglass_pane",
+          "qty": 1,
+          "min_depth": 7.0
+        },
+        {
+          "good": "annealing_glaze",
+          "qty": 4,
+          "min_depth": 6.0
+        }
+      ],
       "requires_variance": 62.0,
-      "reward": { "ending": "choice" },
-      "text": "The finale. Mend it back into an averager and restore the Evening, or retune it into a distributor. Both endings are written warmly. Only one of them keeps the century-fruit." }
+      "reward": {
+        "ending": "choice"
+      },
+      "text": "The finale. Mend it back into an averager and restore the Evening, or retune it into a distributor. Both endings are written warmly. Only one of them keeps the century-fruit."
+    }
   ],
-
   "npcs": [
-    { "id": "osha",              "name": "Osha Tallowmere",  "basin": "rimewick",   "local_tau": 0.02,
-      "likes": ["century_fruit", "glacier_glass", "ashweed_paper"], "dislikes": [],
-      "unlocks": { "1": "story:census", "3": "story:petition", "5": "story:the_hammer" },
-      "text": "The last Kilnwright. Eighty years in a tau=0.02 bowl, aged about four. One sentence takes a season." },
-    { "id": "berrin_cove",       "name": "Berrin Cove",      "basin": "hearthfall", "local_tau": 1.0,
-      "likes": ["pear_brandy", "glazed_bowl", "heather_ale"], "dislikes": ["ashweed"],
-      "unlocks": { "1": "market_board", "3": "charm:long_wick", "4": "charm:beggars_tally", "5": "lease:warehouse" },
-      "text": "Market-keeper. Cheerful, ruthless about demand curves, teaches you the economy because he finds it beautiful." },
-    { "id": "muri_ashgate",      "name": "Muri Ashgate",     "basin": "cinderstep", "local_tau": 3.0,
-      "likes": ["melon_conserve", "quickvine_cord", "fungus_lamp"], "dislikes": ["rime_moss"],
-      "unlocks": { "2": "charm:ashheart", "3": "recipes:fast", "4": "regulator:damper_help" },
-      "text": "Lives at tau 3. Talks fast. Twenty-six for four years, gloriously alive, quietly frightened." },
-    { "id": "wen_slate",         "name": "Wen Slate",        "basin": "bellhollow", "local_tau": 1.0,
-      "likes": ["bell_bronze", "tube_nitre", "sough_glass"], "dislikes": [],
-      "unlocks": { "1": "charm:ballast_bead", "3": "charm:widows_ear", "4": "ladle:bellmetal", "5": "charm:hollowbell" },
-      "text": "Master bell-founder. Deaf; reads temper through her hands and the floor. The best Temperer alive and never says so." },
-    { "id": "halda_fen",         "name": "Halda Fen",        "basin": "sough",      "local_tau": 1.1,
-      "likes": ["drowned_pear", "iris_purple", "sedge_cloth"], "dislikes": ["emberkin"],
-      "unlocks": { "1": "coracle", "3": "charm:reedbreath", "4": "recipes:dye", "5": "regulator:bellows_retune" },
-      "text": "Boatwright. Built her house on a raft so it rides the breath. Dry, kind, a bit sad." },
-    { "id": "grandmother_tuil",  "name": "Grandmother Tuil", "basin": "rimewick",   "local_tau": 0.30,
-      "likes": ["snowbell", "deepwort_tincture", "century_preserve"], "dislikes": ["blister_melon"],
-      "unlocks": { "2": "language:rimewick", "4": "charm:patient_thumb", "5": "seed:century_fruit" },
-      "text": "Mid-sentence forever. Remembers being sped up as a child, for her own good, and has not forgiven it." },
-    { "id": "pell",              "name": "Pell",             "basin": "hearthfall", "local_tau": 1.0,
-      "likes": ["table_pea", "fungus_lamp"], "dislikes": [],
+    {
+      "id": "osha",
+      "name": "Osha Tallowmere",
+      "basin": "rimewick",
+      "local_tau": 0.02,
+      "likes": [
+        "century_fruit",
+        "glacier_glass",
+        "ashweed_paper"
+      ],
+      "dislikes": [],
+      "unlocks": {
+        "1": "story:census",
+        "3": "story:petition",
+        "5": "story:the_hammer"
+      },
+      "text": "The last Kilnwright. Eighty years in a tau=0.02 bowl, aged about four. One sentence takes a season."
+    },
+    {
+      "id": "berrin_cove",
+      "name": "Berrin Cove",
+      "basin": "hearthfall",
+      "local_tau": 1.0,
+      "likes": [
+        "pear_brandy",
+        "glazed_bowl",
+        "heather_ale"
+      ],
+      "dislikes": [
+        "ashweed"
+      ],
+      "unlocks": {
+        "1": "market_board",
+        "3": "charm:long_wick",
+        "4": "charm:beggars_tally",
+        "5": "lease:warehouse"
+      },
+      "text": "Market-keeper. Cheerful, ruthless about demand curves, teaches you the economy because he finds it beautiful."
+    },
+    {
+      "id": "muri_ashgate",
+      "name": "Muri Ashgate",
+      "basin": "cinderstep",
+      "local_tau": 3.0,
+      "likes": [
+        "melon_conserve",
+        "quickvine_cord",
+        "fungus_lamp"
+      ],
+      "dislikes": [
+        "rime_moss"
+      ],
+      "unlocks": {
+        "2": "charm:ashheart",
+        "3": "recipes:fast",
+        "4": "regulator:damper_help"
+      },
+      "text": "Lives at tau 3. Talks fast. Twenty-six for four years, gloriously alive, quietly frightened."
+    },
+    {
+      "id": "wen_slate",
+      "name": "Wen Slate",
+      "basin": "bellhollow",
+      "local_tau": 1.0,
+      "likes": [
+        "bell_bronze",
+        "tube_nitre",
+        "sough_glass"
+      ],
+      "dislikes": [],
+      "unlocks": {
+        "1": "charm:ballast_bead",
+        "3": "charm:widows_ear",
+        "4": "ladle:bellmetal",
+        "5": "charm:hollowbell"
+      },
+      "text": "Master bell-founder. Deaf; reads temper through her hands and the floor. The best Temperer alive and never says so."
+    },
+    {
+      "id": "halda_fen",
+      "name": "Halda Fen",
+      "basin": "sough",
+      "local_tau": 1.1,
+      "likes": [
+        "drowned_pear",
+        "iris_purple",
+        "sedge_cloth"
+      ],
+      "dislikes": [
+        "emberkin"
+      ],
+      "unlocks": {
+        "1": "coracle",
+        "3": "charm:reedbreath",
+        "4": "recipes:dye",
+        "5": "regulator:bellows_retune"
+      },
+      "text": "Boatwright. Built her house on a raft so it rides the breath. Dry, kind, a bit sad."
+    },
+    {
+      "id": "grandmother_tuil",
+      "name": "Grandmother Tuil",
+      "basin": "rimewick",
+      "local_tau": 0.3,
+      "likes": [
+        "snowbell",
+        "deepwort_tincture",
+        "century_preserve"
+      ],
+      "dislikes": [
+        "blister_melon"
+      ],
+      "unlocks": {
+        "2": "language:rimewick",
+        "4": "charm:patient_thumb",
+        "5": "seed:century_fruit"
+      },
+      "text": "Mid-sentence forever. Remembers being sped up as a child, for her own good, and has not forgiven it."
+    },
+    {
+      "id": "pell",
+      "name": "Pell",
+      "basin": "hearthfall",
+      "local_tau": 1.0,
+      "likes": [
+        "table_pea",
+        "fungus_lamp"
+      ],
+      "dislikes": [],
       "unlocks": {},
-      "text": "Eight years old and ages exactly normally. Notices when you don't. One line per season. Never a quest." },
-    { "id": "chaffherd",         "name": "The Chaffherd",    "basin": "weft",       "local_tau": 1.1, "mobile": true,
-      "likes": ["ashweed_paper", "thyme_oil"], "dislikes": [],
-      "unlocks": { "1": "trade:chaff", "2": "charm:chaff_sieve", "4": "charm:split_lantern" },
-      "text": "No other name given. Walks a permanent circuit following the drifts. May be more than one person using the title." },
-    { "id": "corvin_bright",     "name": "Corvin Bright",    "basin": "hearthfall", "local_tau": 1.0, "arrives_firing": "bisque",
-      "likes": ["ashweed_paper", "bowl", "tile"], "dislikes": ["century_fruit"],
-      "unlocks": { "2": "story:the_survey", "4": "story:the_proposal", "5": "ending:evening" },
-      "text": "Outside surveyor. Wants to mend the Kiln and restore the Evening. Is not wrong. Is very likeable." },
-    { "id": "kettle",            "name": "Kettle",           "basin": "hearthfall", "local_tau": 1.0, "is_cat": true,
-      "likes": [], "dislikes": [],
+      "text": "Eight years old and ages exactly normally. Notices when you don't. One line per season. Never a quest."
+    },
+    {
+      "id": "chaffherd",
+      "name": "The Chaffherd",
+      "basin": "weft",
+      "local_tau": 1.1,
+      "mobile": true,
+      "likes": [
+        "ashweed_paper",
+        "thyme_oil"
+      ],
+      "dislikes": [],
+      "unlocks": {
+        "1": "trade:chaff",
+        "2": "charm:chaff_sieve",
+        "4": "charm:split_lantern"
+      },
+      "text": "No other name given. Walks a permanent circuit following the drifts. May be more than one person using the title."
+    },
+    {
+      "id": "corvin_bright",
+      "name": "Corvin Bright",
+      "basin": "hearthfall",
+      "local_tau": 1.0,
+      "arrives_firing": "bisque",
+      "likes": [
+        "ashweed_paper",
+        "bowl",
+        "tile"
+      ],
+      "dislikes": [
+        "century_fruit"
+      ],
+      "unlocks": {
+        "2": "story:the_survey",
+        "4": "story:the_proposal",
+        "5": "ending:evening"
+      },
+      "text": "Outside surveyor. Wants to mend the Kiln and restore the Evening. Is not wrong. Is very likeable."
+    },
+    {
+      "id": "kettle",
+      "name": "Kettle",
+      "basin": "hearthfall",
+      "local_tau": 1.0,
+      "is_cat": true,
+      "likes": [],
+      "dislikes": [],
       "unlocks": {},
-      "text": "A grey cat. Sits in whatever cell is exactly tau = 1.00. A diegetic, zero-UI, beloved instrument. The game never explains this." }
+      "text": "A grey cat. Sits in whatever cell is exactly tau = 1.00. A diegetic, zero-UI, beloved instrument. The game never explains this."
+    }
   ],
-
   "osha_correspondence": {
     "_comment": "Osha lives at tau=0.02, so one exchange takes one Firing (28 days) of valley time. The question pool OPENS as the player learns things elsewhere. A player who rushes gets more exchanges and worse questions; a player who takes their time gets ~7 and every one lands. The narrative system enforces the game's thesis on itself.",
-    "exchange_cost_days": 28,
-    "typical_exchanges_per_playthrough": [7, 11],
+    "exchange_cost_days": 14,
+    "typical_exchanges_per_playthrough": [
+      6,
+      9
+    ],
     "questions": [
-      { "id": "q_why",         "opens": "always",                        "text": "Why did you break it?" },
-      { "id": "q_census",      "opens": "found:census_panes",            "text": "Three hundred and forty species. Now thirty-one. Did anyone else ever look?" },
-      { "id": "q_rimewick",    "opens": "regard:grandmother_tuil:3",     "text": "Tuil says they sped her up when she was small. Was that in the records too?" },
-      { "id": "q_alone",       "opens": "visits:osha:3",                 "text": "Why did you sit down here instead of going somewhere they'd listen?" },
-      { "id": "q_corvin",      "opens": "story:the_proposal",            "text": "There's a man in Hearthfall with a very good plan. What do I tell him?" },
-      { "id": "q_pell",        "opens": "pell_lines_seen:4",             "text": "There's a child who keeps saying I look the same." },
-      { "id": "q_kiln_alive",  "opens": "entered:kiln",                  "text": "Nothing lives in there. You knew that before you cracked it, didn't you?" },
-      { "id": "q_regret",      "opens": "regard:osha:3",                 "text": "Eighty years. Was it worth it?" },
-      { "id": "q_pane38",      "opens": "found:pane_38",                 "text": "You set a pane facing out. Who's it for?" },
-      { "id": "q_distributor", "opens": "variance:40",                   "text": "It doesn't have to average. It could sort. Did you know?" },
-      { "id": "q_what_now",    "opens": "regulators:6",                  "text": "I can mend it now. Tell me what to do." },
-      { "id": "q_song",        "opens": "found:pane_11",                 "text": "I found nine people singing and I can't hear any of it." },
-      { "id": "q_name",        "opens": "regard:osha:5",                 "text": "What do I put on the last pane?" }
-    ]
+      {
+        "id": "q_why",
+        "opens": "always",
+        "text": "Why did you break it?"
+      },
+      {
+        "id": "q_census",
+        "opens": "found:census_panes",
+        "text": "Three hundred and forty species. Now thirty-one. Did anyone else ever look?"
+      },
+      {
+        "id": "q_rimewick",
+        "opens": "regard:grandmother_tuil:3",
+        "text": "Tuil says they sped her up when she was small. Was that in the records too?"
+      },
+      {
+        "id": "q_alone",
+        "opens": "visits:osha:3",
+        "text": "Why did you sit down here instead of going somewhere they'd listen?"
+      },
+      {
+        "id": "q_corvin",
+        "opens": "story:the_proposal",
+        "text": "There's a man in Hearthfall with a very good plan. What do I tell him?"
+      },
+      {
+        "id": "q_pell",
+        "opens": "pell_lines_seen:4",
+        "text": "There's a child who keeps saying I look the same."
+      },
+      {
+        "id": "q_kiln_alive",
+        "opens": "entered:kiln",
+        "text": "Nothing lives in there. You knew that before you cracked it, didn't you?"
+      },
+      {
+        "id": "q_regret",
+        "opens": "regard:osha:3",
+        "text": "Eighty years. Was it worth it?"
+      },
+      {
+        "id": "q_pane38",
+        "opens": "found:pane_38",
+        "text": "You set a pane facing out. Who's it for?"
+      },
+      {
+        "id": "q_distributor",
+        "opens": "variance:40",
+        "text": "It doesn't have to average. It could sort. Did you know?"
+      },
+      {
+        "id": "q_what_now",
+        "opens": "regulators:6",
+        "text": "I can mend it now. Tell me what to do."
+      },
+      {
+        "id": "q_song",
+        "opens": "found:pane_11",
+        "text": "I found nine people singing and I can't hear any of it."
+      },
+      {
+        "id": "q_name",
+        "opens": "regard:osha:5",
+        "text": "What do I put on the last pane?"
+      }
+    ],
+    "_arithmetic_note": "A day is 21 real minutes, so a 45-hour playthrough is about 128 in-game days. At the original 28 days per exchange that capped the correspondence at ~4 exchanges while the design claimed 7-11 — the stated numbers were 240% of the stated playtime. Half a Firing (14 days) gives 6-9 exchanges against a 13-question pool, so no playthrough ever sees them all. Note the cost is ELAPSED time, not spent time: you play the valley while she thinks. sim/tests.py now asserts this against real_minutes_per_day."
   }
 }

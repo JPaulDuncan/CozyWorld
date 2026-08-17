@@ -131,6 +131,7 @@ namespace Slowglass.Core
     {
         public float TauMin = 0.02f;
         public float TauMax = 8.0f;
+        public float TauEven = 1.0f;
         public float GrainsPerTauCell = 100f;
         public float CellSizeMetres = 32f;
         public float BandMarginFraction = 0.15f;
@@ -152,6 +153,10 @@ namespace Slowglass.Core
         public float StorageDepthDecayPerHour = 0.012f;
         public float GatheredDefaultDepth = 3.0f;
 
+        public int InventorySlots = 24;
+        public int StackSize = 99;
+        public int HomeStoreSlots = 120;
+
         public float ChaffBuyPrice = 0.4f;
         public float ChaffSellPrice = 6.0f;
 
@@ -170,6 +175,7 @@ namespace Slowglass.Core
             var t = root["temper"];
             TauMin = t["tau_min"].AsFloat(TauMin);
             TauMax = t["tau_max"].AsFloat(TauMax);
+            TauEven = t["tau_even"].AsFloat(TauEven);
             GrainsPerTauCell = t["grains_per_tau_cell"].AsFloat(GrainsPerTauCell);
             CellSizeMetres = t["cell_size_metres"].AsFloat(CellSizeMetres);
             BandMarginFraction = t["band_margin_fraction"].AsFloat(BandMarginFraction);
@@ -195,6 +201,11 @@ namespace Slowglass.Core
             StorageDepthDecayPerHour =
                 root["storage"]["depth_decay_per_hour_at_tau"].AsFloat(StorageDepthDecayPerHour);
             GatheredDefaultDepth = root["gathered"]["default_depth"].AsFloat(GatheredDefaultDepth);
+
+            var inv = root["inventory"];
+            InventorySlots = inv["player_slots"].AsInt(InventorySlots);
+            StackSize = inv["stack_size"].AsInt(StackSize);
+            HomeStoreSlots = inv["home_store_slots"].AsInt(HomeStoreSlots);
 
             var ct = root["chaff_trade"];
             ChaffBuyPrice = ct["chaffherd_buys_at_marks_per_grain"].AsFloat(ChaffBuyPrice);

@@ -103,8 +103,8 @@
         0.22
       ],
       "growable": true,
-      "T": 260,
-      "r": 0.002462,
+      "T": 200,
+      "r": 0.0032,
       "depth_max": 10.0,
       "base_yield": 2,
       "good": "century_fruit",
@@ -118,7 +118,8 @@
         "type": "regard",
         "npc": "grandmother_tuil",
         "level": 5
-      }
+      },
+      "_fix": "T was 260, which at its optimum tau of 0.16 is 1,625 valley hours = 23.7 REAL hours. Unlocking at stage 3 (~22h into a ~45h game) put the harvest at ~46h — the game's signature slow crop could not be finished in a playthrough. T=200 keeps it the longest commitment in the game at ~18 real hours while leaving room to actually use it. r re-derived to hold tau_cap at 0.16."
     },
     {
       "id": "glacier_glass_lichen",

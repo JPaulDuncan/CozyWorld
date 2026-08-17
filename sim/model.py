@@ -220,6 +220,41 @@ class TemperField:
         for i in range(self.cells):
             self.tau[i] += per
 
+    def set_cell_conserving(self, cell: int, target_tau: float) -> float:
+        """Set a cell exactly, taking the difference from the rest of the basin.
+
+        Mirrors TemperField.SetCellConserving in the C#. Backs the Even Hand charm,
+        which in its first draft conjured the difference out of nothing — worth the
+        Rimewick's entire conserved budget every six days.
+        """
+        tau_min = self.c.const("temper", "tau_min", default=0.02)
+        tau_max = self.c.const("temper", "tau_max", default=8.0)
+        target = max(tau_min, min(tau_max, target_tau))
+        need = target - self.tau[cell]
+        if abs(need) < 1e-9 or self.cells < 2:
+            return 0.0
+
+        if need > 0:
+            available = sum(max(0.0, self.tau[i] - tau_min)
+                            for i in range(self.cells) if i != cell)
+            take = min(need, available)
+            if take <= 0:
+                return 0.0
+            frac = take / available
+            for i in range(self.cells):
+                if i != cell:
+                    self.tau[i] -= max(0.0, self.tau[i] - tau_min) * frac
+            self.tau[cell] += take
+            return take * self.gpt
+
+        give = -need
+        self.tau[cell] -= give
+        per = give / (self.cells - 1)
+        for i in range(self.cells):
+            if i != cell:
+                self.tau[i] = min(tau_max, self.tau[i] + per)
+        return give * self.gpt
+
     def entropy_normalised(self) -> float:
         """Shannon entropy of the tau distribution, normalised to [0,1]."""
         bins = int(self.c.const("variance_score", "entropy_bins", default=12))

@@ -50,7 +50,7 @@
     {
       "id": "century_fruit",
       "name": "Century-fruit",
-      "base": 1260.0,
+      "base": 968.0,
       "K": 3,
       "halflife_days": 6,
       "floor": 0.18,
@@ -408,7 +408,7 @@
     {
       "id": "century_preserve",
       "name": "Century preserve",
-      "base": 1410.0,
+      "base": 1145.0,
       "K": 5,
       "halflife_days": 4,
       "floor": 0.15,

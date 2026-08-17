@@ -154,6 +154,76 @@ def t_conservation(c):
           min(f.tau) >= tau_min - 1e-9, f"min tau {min(f.tau):.4f}")
 
 
+def t_charms_conserve_temper(c):
+    """No charm may create or destroy temper.
+
+    The Even Hand set a cell to exactly 1.0 and booked the difference as inflow.
+    In the Rimewick that is +210 grains a day against a 1,230-grain conserved
+    budget: the entire basin, free, in six days. Conservation is the load-bearing
+    rule of the whole economy, so this now has a test rather than a comment.
+    """
+    worst = 0.0
+    for bid in c.basins:
+        f = TemperField(c, bid)
+        before = f.total_grains()
+        for i in range(3 * 30):          # three uses a day for a month
+            f.set_cell_conserving(i % f.cells, 1.0)
+        worst = max(worst, abs(f.total_grains() - before))
+    check("the Even Hand cannot conjure temper (30 days of use, every basin)",
+          worst < 1e-3, f"worst net change {worst:.4f} grains")
+
+    f = TemperField(c, "rimewick")
+    before = f.total_grains()
+    for i in range(200):
+        f.set_cell_conserving(i % f.cells, 8.0)   # ask for the maximum, repeatedly
+    check("even adversarial use of the Even Hand conserves",
+          abs(f.total_grains() - before) < 1e-3,
+          f"net {f.total_grains() - before:+.4f} grains")
+
+
+def t_correspondence_fits_the_playthrough(c):
+    """Osha's exchanges must fit inside a real playthrough.
+
+    A day is 21 real minutes, so a ~45-hour game is about 128 in-game days. At the
+    first draft's 28 days per exchange, the claimed 7-11 exchanges came to 69-108
+    REAL hours — 240% of the stated playtime for one dialogue system.
+    """
+    corr = c.correspondence
+    mins = c.const("clock", "real_minutes_per_day", default=21.0)
+    cost_days = corr["exchange_cost_days"]
+    lo, hi = corr["typical_exchanges_per_playthrough"]
+    playthrough_hours = 45.0
+    days_available = playthrough_hours * 60.0 / mins
+
+    check("the claimed exchange count fits in a 45-hour playthrough",
+          hi * cost_days <= days_available,
+          f"{hi} x {cost_days}d = {hi*cost_days:.0f} days vs {days_available:.0f} available")
+    check("the question pool is larger than any single playthrough can spend",
+          len(corr["questions"]) > hi,
+          f"{len(corr['questions'])} questions, at most {hi} exchanges")
+    check("exchanges are rare enough to matter", lo >= 4,
+          f"minimum {lo} exchanges")
+
+
+def t_deep_crops_fit_the_playthrough(c):
+    """A crop the finale needs must be growable within a playthrough, counting the
+    stage at which it unlocks."""
+    mins = c.const("clock", "real_minutes_per_day", default=21.0)
+    stage_start_hours = {0: 0.0, 1: 4.0, 2: 12.0, 3: 22.0}
+    problems = []
+    for s in c.growable:
+        if "gate" not in s.get("tags", []) and "deep" not in s.get("tags", []):
+            continue
+        cr = CropModel(c, s["id"])
+        hours = cr.hours_to_maturity(cr.tau_optimal())
+        real_hours = hours / 24.0 * mins / 60.0
+        finish = stage_start_hours.get(int(s.get("stage", 0)), 0.0) + real_hours
+        if finish > 45.0:
+            problems.append(f"{s['id']} finishes at ~{finish:.0f}h (game is ~45h)")
+    check("every gated/deep crop can be finished inside a playthrough",
+          not problems, "; ".join(problems))
+
+
 def t_no_starvation(c):
     """A basin drained to the floor must recover from weather alone, or a player
     who over-ladles has permanently ruined their save."""
@@ -288,8 +358,48 @@ def t_no_dominant_strategy(c):
 
     check("no strategy out-earns a portfolio AND stays gate-capable",
           not dominators, "; ".join(dominators[:3]))
-    check("high-earning naive strategies are traps, not wins",
-          len(traps) > 0, f"{len(traps)} such trap(s), e.g. {traps[0] if traps else '-'}")
+    if traps:
+        check("any strategy that does out-earn is a trap (cannot supply its gates)",
+              True, f"{len(traps)} found, e.g. {traps[0]}")
+
+
+def t_speed_costs_depth(c):
+    """Pushing a crop to the fast edge of its band must cost it the Depth that
+    progression is gated behind.
+
+    This is the substantive design claim behind 'patience is a strategy'. It is
+    checked directly rather than as a side effect of whether a fast strategy
+    happens to out-earn a portfolio in a 60-day window — an earlier version of
+    this test asserted that traps EXIST, which quietly became vacuous the moment
+    the economy was tuned well enough that nothing out-earned by 25%.
+    """
+    gate = max(float(r.get("min_input_depth", 0.0)) for r in c.recipes.values())
+    failures, demonstrated = [], []
+
+    for s in c.growable:
+        cr = CropModel(c, s["id"])
+        d_slow = cr.depth_at_maturity(cr.lo)
+        d_fast = cr.depth_at_maturity(cr.hi)
+        if d_fast > d_slow + 1e-6:
+            failures.append(f"{s['id']}: fast edge is DEEPER ({d_fast:.1f} > {d_slow:.1f})")
+        if d_slow - d_fast > 1.0:
+            demonstrated.append(s["id"])
+
+    check("no crop is ever deeper when grown fast", not failures, "; ".join(failures[:3]))
+    check("speed costs real Depth on most crops",
+          len(demonstrated) >= len(list(c.growable)) * 0.6,
+          f"{len(demonstrated)}/{len(list(c.growable))} lose >1.0 Depth at the fast edge")
+
+    # And specifically: the Rimewick crops that gate the finale must fail their
+    # gate if grown fast, or the slow basin has no reason to exist.
+    blocked = []
+    for sid in ("glacier_glass_lichen", "rime_moss"):
+        cr = CropModel(c, sid)
+        need = float(c.recipes["annealing_glaze"]["min_input_depth"])
+        if cr.depth_at_maturity(cr.hi) < need:
+            blocked.append(f"{sid} {cr.depth_at_maturity(cr.hi):.1f} < {need}")
+    check("annealing glaze cannot be made from fast-grown Rimewick material",
+          len(blocked) == 2, "; ".join(blocked))
 
 
 def t_processing_is_the_answer(c):
@@ -369,9 +479,12 @@ def main():
         ("Model correctness", [t_closed_forms, t_optima]),
         ("Progression is not soft-locked", [t_depth_gates, t_regulator_chain]),
         ("Economy", [t_saturation, t_chaff_not_purchasable, t_prices_are_derived]),
-        ("Temper conservation", [t_conservation, t_no_starvation]),
+        ("Temper conservation", [t_conservation, t_charms_conserve_temper, t_no_starvation]),
+        ("Pacing arithmetic", [t_correspondence_fits_the_playthrough,
+                               t_deep_crops_fit_the_playthrough]),
         ("The thesis is enforced by scoring", [t_species_bands, t_variance_scoring]),
-        ("No dominant strategy", [t_no_dominant_strategy, t_processing_is_the_answer]),
+        ("No dominant strategy", [t_no_dominant_strategy, t_speed_costs_depth,
+                                  t_processing_is_the_answer]),
     ]
     for title, fns in groups:
         print(f"\n{title}")

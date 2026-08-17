@@ -33,8 +33,32 @@ namespace Slowglass.Unity
         public string SpeciesId => speciesId;
         public bool LongWick => longWick;
 
-        /// <summary>Local temper at this plot, including the Sough's breath.</summary>
-        public float Tau => volume == null ? 1f : volume.SampleAuthoritative(transform.position);
+        [SerializeField] WeatherDirector weather;
+
+        /// <summary>
+        /// Local temper at this plot: the conserved field, the Sough's breath, and
+        /// any active Fever Haze.
+        ///
+        /// Fever is applied HERE rather than to the field, because it multiplies the
+        /// rate things experience without adding temper to the basin. Folding it into
+        /// the field would have created grains from weather and broken conservation.
+        /// (It was left out of this getter entirely in the first draft, which meant
+        /// Fever Haze — a headline weather event — did nothing to crops at all.)
+        /// </summary>
+        public float Tau
+        {
+            get
+            {
+                if (volume == null) return 1f;
+                float tau = volume.SampleAuthoritative(transform.position);
+                if (weather != null)
+                {
+                    string basinId = volume.BasinAt(transform.position);
+                    if (basinId != null) tau *= weather.FeverMultiplier(basinId);
+                }
+                return tau;
+            }
+        }
 
         /// <summary>How well the current temper suits what is planted. 0 means the
         /// plant is outside its habitat band and is not growing at all — which the
