@@ -1,0 +1,52 @@
+{
+  "$schema": "./schema/recipes.schema.json",
+  "_comment": "Crafting. `verb` is one of fire | steep | cook | craft. `hours` is duration at tau=1 (scaled by local tau like everything else). `output_depth` describes how the product's Depth derives from its inputs. `min_input_depth` is a hard gate: below it, the recipe is not offered.",
+  "_design_note": "Processing is the intended, discoverable escape from your own market saturation: a pear and a pear-brandy have independent saturation pools. Every deep gate in the game routes through this table.",
+
+  "depth_modes": {
+    "mean": "output Depth = mean of input Depths",
+    "min": "output Depth = lowest input Depth (weakest link — used for structural wares)",
+    "weighted": "output Depth = weighted mean by the `depth_weight` on each input",
+    "bonus": "output Depth = mean of inputs + bonus, clamped to output_depth_max"
+  },
+
+  "recipes": [
+    { "id": "pea_pottage",       "verb": "cook",  "hours": 2,   "inputs": [{"good":"table_pea","qty":4},{"good":"hearth_thyme","qty":1}],                          "output": {"good":"pea_pottage","qty":1},       "output_depth": "mean",     "output_depth_max": 7.0,  "min_input_depth": 0.0 },
+    { "id": "melon_conserve",    "verb": "cook",  "hours": 3,   "inputs": [{"good":"blister_melon","qty":4}],                                                      "output": {"good":"melon_conserve","qty":2},    "output_depth": "bonus",    "output_depth_bonus": 1.0, "output_depth_max": 6.0, "min_input_depth": 0.0 },
+    { "id": "century_preserve",  "verb": "cook",  "hours": 40,  "inputs": [{"good":"century_fruit","qty":2},{"good":"snowbell","qty":1}],                          "output": {"good":"century_preserve","qty":3},  "output_depth": "mean",     "output_depth_max": 10.0, "min_input_depth": 7.0 },
+
+    { "id": "pear_brandy",       "verb": "steep", "hours": 48,  "inputs": [{"good":"ash_pear","qty":3}],                                                           "output": {"good":"pear_brandy","qty":2},       "output_depth": "bonus",    "output_depth_bonus": 1.5, "output_depth_max": 9.0, "min_input_depth": 2.0 },
+    { "id": "thyme_oil",         "verb": "steep", "hours": 20,  "inputs": [{"good":"hearth_thyme","qty":4}],                                                       "output": {"good":"thyme_oil","qty":2},         "output_depth": "mean",     "output_depth_max": 6.0,  "min_input_depth": 0.0 },
+    { "id": "lichen_dye",        "verb": "steep", "hours": 96,  "inputs": [{"good":"roof_lichen","qty":2}],                                                        "output": {"good":"lichen_dye","qty":1},        "output_depth": "bonus",    "output_depth_bonus": 1.0, "output_depth_max": 8.0, "min_input_depth": 3.0 },
+    { "id": "heather_ale",       "verb": "steep", "hours": 72,  "inputs": [{"good":"heather","qty":5}],                                                            "output": {"good":"heather_ale","qty":3},       "output_depth": "bonus",    "output_depth_bonus": 1.2, "output_depth_max": 8.0, "min_input_depth": 2.0 },
+    { "id": "reed_blue",         "verb": "steep", "hours": 14,  "inputs": [{"good":"sough_reed","qty":4}],                                                         "output": {"good":"reed_blue","qty":2},         "output_depth": "mean",     "output_depth_max": 6.0,  "min_input_depth": 0.0 },
+    { "id": "iris_purple",       "verb": "steep", "hours": 18,  "inputs": [{"good":"fen_iris","qty":3}],                                                           "output": {"good":"iris_purple","qty":2},       "output_depth": "mean",     "output_depth_max": 7.0,  "min_input_depth": 0.0 },
+    { "id": "deepwort_tincture", "verb": "steep", "hours": 160, "inputs": [{"good":"deepwort","qty":3}],                                                           "output": {"good":"deepwort_tincture","qty":2}, "output_depth": "bonus",    "output_depth_bonus": 1.0, "output_depth_max": 10.0, "min_input_depth": 5.0 },
+
+    { "id": "ashweed_paper",     "verb": "craft", "hours": 4,   "inputs": [{"good":"ashweed","qty":12}],                                                           "output": {"good":"ashweed_paper","qty":3},     "output_depth": "mean",     "output_depth_max": 4.0,  "min_input_depth": 0.0 },
+    { "id": "quickvine_cord",    "verb": "craft", "hours": 3,   "inputs": [{"good":"quickvine","qty":8}],                                                          "output": {"good":"quickvine_cord","qty":2},    "output_depth": "mean",     "output_depth_max": 4.0,  "min_input_depth": 0.0 },
+    { "id": "sedge_cloth",       "verb": "craft", "hours": 26,  "inputs": [{"good":"cotton_sedge","qty":6}],                                                       "output": {"good":"sedge_cloth","qty":2},       "output_depth": "mean",     "output_depth_max": 6.0,  "min_input_depth": 1.0 },
+    { "id": "fungus_lamp",       "verb": "craft", "hours": 8,   "inputs": [{"good":"hollow_fungus","qty":4},{"good":"quickvine_cord","qty":1}],                    "output": {"good":"fungus_lamp","qty":1},       "output_depth": "min",      "output_depth_max": 6.0,  "min_input_depth": 0.0 },
+
+    { "id": "bowl",              "verb": "fire",  "hours": 6,   "inputs": [{"good":"clay","qty":3}],                                                               "output": {"good":"bowl","qty":2},              "output_depth": "curve",    "output_depth_max": 7.0,  "min_input_depth": 0.0, "fuel": {"good":"oak_charcoal","qty":1} },
+    { "id": "jar",               "verb": "fire",  "hours": 9,   "inputs": [{"good":"clay","qty":5}],                                                               "output": {"good":"jar","qty":2},               "output_depth": "curve",    "output_depth_max": 7.0,  "min_input_depth": 0.0, "fuel": {"good":"oak_charcoal","qty":1} },
+    { "id": "tile",              "verb": "fire",  "hours": 7,   "inputs": [{"good":"clay","qty":4},{"good":"grog","qty":1}],                                       "output": {"good":"tile","qty":4},              "output_depth": "curve",    "output_depth_max": 6.0,  "min_input_depth": 0.0, "fuel": {"good":"oak_charcoal","qty":1} },
+    { "id": "glazed_bowl",       "verb": "fire",  "hours": 10,  "inputs": [{"good":"bowl","qty":1},{"good":"reed_blue","qty":1}],                                  "output": {"good":"glazed_bowl","qty":1},       "output_depth": "weighted", "output_depth_max": 8.0,  "min_input_depth": 2.0, "fuel": {"good":"oak_charcoal","qty":1} },
+    { "id": "oak_charcoal",      "verb": "fire",  "hours": 12,  "inputs": [{"good":"tenday_wood","qty":4}],                                                        "output": {"good":"oak_charcoal","qty":6},      "output_depth": "mean",     "output_depth_max": 6.0,  "min_input_depth": 0.0 },
+    { "id": "firebrick",         "verb": "fire",  "hours": 16,  "inputs": [{"good":"grog","qty":6},{"good":"emberkin","qty":2}],                                   "output": {"good":"firebrick","qty":3},         "output_depth": "curve",    "output_depth_max": 6.0,  "min_input_depth": 0.0, "fuel": {"good":"oak_charcoal","qty":2} },
+    { "id": "sough_glass",       "verb": "fire",  "hours": 22,  "inputs": [{"good":"emberkin","qty":4},{"good":"sough_reed","qty":2}],                             "output": {"good":"sough_glass","qty":2},       "output_depth": "curve",    "output_depth_max": 7.0,  "min_input_depth": 1.0, "fuel": {"good":"oak_charcoal","qty":2} },
+    { "id": "bell_bronze",       "verb": "fire",  "hours": 60,  "inputs": [{"good":"emberkin","qty":4},{"good":"tube_nitre","qty":3}],                             "output": {"good":"bell_bronze","qty":1},       "output_depth": "curve",    "output_depth_max": 9.0,  "min_input_depth": 4.0, "fuel": {"good":"oak_charcoal","qty":4} },
+    { "id": "annealing_glaze",   "verb": "fire",  "hours": 110, "inputs": [{"good":"glacier_glass","qty":2},{"good":"rime_moss","qty":3},{"good":"tube_nitre","qty":1}], "output": {"good":"annealing_glaze","qty":1}, "output_depth": "curve", "output_depth_max": 10.0, "min_input_depth": 5.0, "fuel": {"good":"oak_charcoal","qty":6} },
+    { "id": "slowglass_pane",    "verb": "fire",  "hours": 180, "inputs": [{"good":"glacier_glass","qty":3},{"good":"annealing_glaze","qty":1}],                   "output": {"good":"slowglass_pane","qty":1},    "output_depth": "curve",    "output_depth_max": 10.0, "min_input_depth": 7.0, "fuel": {"good":"oak_charcoal","qty":8} }
+  ],
+
+  "firing": {
+    "_comment": "The `curve` depth mode is the kiln minigame. The player steers local tau over the burn; output Depth is the time-weighted mean of tau^-0.5 across the firing, normalised. Deviating from the target curve by more than `crack_tolerance` cracks the ware.",
+    "crack_tolerance": 0.55,
+    "underfire_threshold": 0.62,
+    "crack_yields_grog_per_input": 2,
+    "grog_tooth_multiplier": 2.0,
+    "kilnskin_depth_cap": 4.0,
+    "_comment_kilnskin": "The Kilnskin charm removes all failure but caps output Depth at 4.0 — an honest accessibility trade, see docs/05."
+  }
+}

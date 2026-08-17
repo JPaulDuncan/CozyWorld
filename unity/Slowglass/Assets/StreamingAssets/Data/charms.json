@@ -1,0 +1,87 @@
+{
+  "$schema": "./schema/charms.schema.json",
+  "_comment": "16 charms. DESIGN RULE: a charm changes a rule, never a number. There is no '+15% yield' charm in this file and there must never be one. `effect` names a behaviour implemented in Slowglass.Core; `cost` is what wearing it takes away.",
+  "slots": { "start": 3, "max": 5, "unlocked_by": ["regulator:damper", "regulator:great_bell"] },
+
+  "charms": [
+    { "id": "ballast_bead",     "name": "Ballast Bead",        "tier": 1, "source": {"type":"regard","npc":"wen_slate","level":1},
+      "effect": "set_ballast", "params": {"ballast": 0.72},
+      "cost": null,
+      "text": "You keep your own tempo in fast ground. Generous on purpose — this is the charm that makes the Cinderstep a workplace rather than a hazard." },
+
+    { "id": "widows_ear",       "name": "Widow's Ear",         "tier": 1, "source": {"type":"regard","npc":"wen_slate","level":3},
+      "effect": "audio_temper_field", "params": {"range_m": 90, "through_terrain": true},
+      "cost": {"music_duck": 0.30},
+      "text": "You hear temper. Gradients become an audio field that passes through rock. Ambient music ducks to 30% while worn — an information charm should cost you something you'll notice." },
+
+    { "id": "chaff_sieve",      "name": "Chaff Sieve",         "tier": 1, "source": {"type":"buy","npc":"chaffherd","marks":400},
+      "effect": "passive_chaff_collection", "params": {"rate_fraction": 0.40},
+      "cost": {"ladle_min_fill": 0.20},
+      "text": "Collects chaff during Chaff Wind while you do something else. Your Ladle can never empty below 20% — you lose fine control in exchange for income." },
+
+    { "id": "ashheart",         "name": "Ashheart",            "tier": 1, "source": {"type":"regard","npc":"muri_ashgate","level":2},
+      "effect": "freeze_carried_processes", "params": {},
+      "cost": {"blocks_wanted_processes": true},
+      "text": "Nothing in your bag decays at any temper. It also stops everything you WANT — nothing ferments, cures, proves or ripens while carried." },
+
+    { "id": "reedbreath",       "name": "Reedbreath",          "tier": 2, "source": {"type":"regard","npc":"halda_fen","level":3},
+      "effect": "invert_ballast_on_hold", "params": {"ballast_while_held": 0.0},
+      "cost": {"fatigue_per_subjective_hour": 0.18, "carried_goods_age": true},
+      "text": "Hold to be fully swept by local time. Fast-travel, waiting, and time-skipping in one verb. You arrive tired and your bag has aged." },
+
+    { "id": "patient_thumb",    "name": "The Patient Thumb",   "tier": 2, "source": {"type":"regard","npc":"grandmother_tuil","level":4},
+      "effect": "perennial_harvest_above_depth", "params": {"depth_threshold": 7.0},
+      "cost": {"no_effect_below_threshold": true},
+      "text": "Harvesting at Depth 7 or above doesn't consume the plant — it resets to G=0 and keeps its roots. Dead weight in a volume build." },
+
+    { "id": "kilnskin",         "name": "Kilnskin",            "tier": 2, "source": {"type":"found","where":"bellhollow_level_2"},
+      "effect": "no_firing_failure", "params": {"depth_cap": 4.0},
+      "cost": {"depth_cap": 4.0},
+      "text": "Firings cannot crack or under-fire, and the curve minigame is skipped. Output Depth is capped at 4. The accessibility charm, honest about its price — everything it locks out is purchasable." },
+
+    { "id": "long_wick",        "name": "The Long Wick",       "tier": 2, "source": {"type":"regard","npc":"berrin_cove","level":3},
+      "effect": "simulate_plot_while_asleep", "params": {"plot_count": 1},
+      "cost": {"redesignate_cost_days": 1},
+      "text": "One designated plot keeps simulating while you sleep, at its own temper. Only one. Re-designating costs a full day, so choosing which plot deserves it is a weekly decision." },
+
+    { "id": "split_lantern",    "name": "Split Lantern",       "tier": 2, "source": {"type":"buy","npc":"chaffherd","marks":1200},
+      "effect": "dual_ladle_charge", "params": {"charges": 2},
+      "cost": null,
+      "text": "Two independent temper charges instead of one. Draw slow here, quick there, pour each where it belongs without a round trip. Where sculpting stops being tedious and starts being expressive." },
+
+    { "id": "hollowbell",       "name": "Hollowbell",          "tier": 3, "source": {"type":"regard","npc":"wen_slate","level":5,"requires_item":"bell_bronze"},
+      "effect": "area_temper_push", "params": {"radius_m": 12, "magnitude_tau": 0.8},
+      "cost": {"loud": true, "bellhollow_feedback": true},
+      "text": "Area-effect temper push, triggered by sound. The only wide-area change in the game. It is loud — and in Bellhollow loud means temper spikes, so using it underground compounds." },
+
+    { "id": "even_hand",        "name": "The Even Hand",       "tier": 3, "source": {"type":"regulator","id":"bellows"},
+      "effect": "set_cell_exact", "params": {"tau": 1.0, "uses_per_day": 3},
+      "cost": {"uses_per_day": 3},
+      "text": "Set one cell to exactly tau = 1.000, instantly. Three times a day. The panic button, the precision tool, and the only exact evenness outside Hearthfall." },
+
+    { "id": "beggars_tally",    "name": "Beggar's Tally",      "tier": 3, "source": {"type":"regard","npc":"berrin_cove","level":4},
+      "effect": "reveal_market_internals", "params": {"show_saturation": true, "forecast_days": 7},
+      "cost": null,
+      "text": "Exact demand-decay values, saturation, and a seven-day price forecast. The game is fully playable on feel without it. This is the spreadsheet player's charm and it is deliberately optional." },
+
+    { "id": "grog_tooth",       "name": "Grog Tooth",          "tier": 3, "source": {"type":"milestone","counter":"failed_firings","value":30},
+      "effect": "grog_upgrade", "params": {"grog_multiplier": 2.0, "grog_counts_as_depth": 6.0},
+      "cost": null,
+      "text": "Failed firings yield double grog, and grog counts as a Depth-6 input. You earn it by being bad at something, and it turns being bad at that thing into a viable material economy. Nobody should feel they wasted a season." },
+
+    { "id": "sundering_coat",   "name": "The Sundering Coat",  "tier": 3, "source": {"type":"story","npc":"osha","exchange":7},
+      "effect": "show_subjective_clock", "params": {"annotate_npc_ages": true},
+      "cost": null,
+      "text": "Your subjective clock is displayed beside the valley clock, and everyone's apparent age is annotated. No mechanical cost. The cost is that you now know." },
+
+    { "id": "slowglass_lens",   "name": "Slowglass Lens",      "tier": 3, "source": {"type":"craft","recipe":"slowglass_pane","min_depth":7.0},
+      "effect": "view_past", "params": {"lag_days_range": [1, 7300], "lag_from_depth": true},
+      "cost": null,
+      "text": "See any place as it was, at a lag set by the glass's Depth — one day to twenty years. Used for puzzles, for lore, and once, memorably, to watch a conversation you missed." },
+
+    { "id": "distributors_mark","name": "The Distributor's Mark","tier": 3, "source": {"type":"ending","id":"variance"},
+      "effect": "remote_basin_target", "params": {"uses_per_day": 1},
+      "cost": null,
+      "text": "The retuned Kiln obeys you. Set one basin's target temper from anywhere in the valley, once a day. The post-game tool, and the mechanical proof that you won the argument." }
+  ]
+}

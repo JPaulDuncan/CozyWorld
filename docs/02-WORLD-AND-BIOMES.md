@@ -5,6 +5,13 @@
 **Traversal:** walking, a coracle in the Sough, a cable-hoist between three fixed points, and
 time-dilated travel (§7.4 of the GDD). No mounts. No teleport.
 
+> **Unit note.** Temper is measured in **grains**, where `1 grain = 0.01 τ·cell`. A cell is one
+> 32 m tile of the temper grid. So a cell sitting at τ = 1.00 holds 100 grains, and a Tier-1 Ladle
+> (60 grains) can shift a single cell by 0.6 τ — enough to move a crop into or out of a habitat band,
+> which is the scale the whole game is tuned around. A basin's **budget B** is the conserved sum over
+> its *workable* cells; unworkable scenery terrain is a fixed background field and is not part of the
+> conserved pool.
+
 The valley runs roughly north (high, cold, slow) to south (low, warm, quick). Temper genuinely
 correlates with altitude and geology, so the map reads as a real place rather than an arbitrary
 patchwork — cold dense air pools in the high cirques and holds slow time like it holds frost.
@@ -35,7 +42,7 @@ patchwork — cold dense air pools in the high cirques and holds slow time like 
 | | |
 |---|---|
 | **Temper** | τ 0.85 – 1.15, the most Even ground in the valley |
-| **Budget B** | 1,000 grains over 34 cells |
+| **Budget B** | **3,400 grains** over 34 workable cells (avg τ 1.00) |
 | **Weather** | Even Rain (common), Chaff Wind (rare — it's leeward of nothing) |
 | **Guild** | The Marks — potters, market, coinage |
 | **Regulator** | *The Hearthstone* — already working; the tutorial mend is cosmetic |
@@ -62,7 +69,7 @@ your temper landscaping elsewhere, Hearthfall still works. Safety without a safe
 | | |
 |---|---|
 | **Temper** | τ 0.12 – 0.45. Deep Slow. |
-| **Budget B** | 320 grains over 41 cells — *deliberately temper-poor* |
+| **Budget B** | **1,230 grains** over 41 workable cells (avg τ 0.30) — *deliberately temper-poor* |
 | **Weather** | Stillfall (dominant), Even Rain (rare, and it's a crisis here — it speeds things up) |
 | **Guild** | The Wick — nobody really; three families and a very old woman |
 | **Regulator** | *The Rime Governor* — mend #5, needs annealing glaze (D≥6) |
@@ -94,7 +101,7 @@ at 0.3× and is trivially easy to approach — a lovely small delight), snowbell
 | | |
 |---|---|
 | **Temper** | τ 2.4 – 4.8 |
-| **Budget B** | 2,900 grains over 26 cells — temper-*rich* |
+| **Budget B** | **9,100 grains** over 26 workable cells (avg τ 3.50) — temper-*rich* |
 | **Weather** | Fever Haze (dominant), Chaff Wind (frequent — it's the windward slope) |
 | **Guild** | The Quick — Muri Ashgate and a rotating cast of people who don't stay |
 | **Regulator** | *The Damper* — mend #2, the first real one |
@@ -125,7 +132,7 @@ both profitable and, note, *makes Cinderstep less good at its own job* — a rea
 | | |
 |---|---|
 | **Temper** | Oscillates: τ = 1.1 + 0.5·sin(2π t / 6h). A **six-hour breath.** |
-| **Budget B** | 1,450 grains over 38 cells |
+| **Budget B** | **4,180 grains** over 38 workable cells (avg τ 1.10) |
 | **Weather** | Even Rain (dominant), Glaze-season storms |
 | **Guild** | The Fen — boatwrights, dyers, reed-cutters |
 | **Regulator** | *The Bellows* — mend #4; the one that *causes* the oscillation, and you can retune its period |
@@ -157,7 +164,7 @@ the cycle), heron.
 | | |
 |---|---|
 | **Temper** | Unstable, 0.4 – 2.6, and **coupled to sound amplitude** |
-| **Budget B** | 1,100 grains over 44 cells (3 vertical levels) |
+| **Budget B** | **4,400 grains** over 44 workable cells, 3 vertical levels (avg τ 1.00) |
 | **Weather** | None — it's underground. Instead: **resonance events** |
 | **Guild** | The Founders — bell-casters |
 | **Regulator** | *The Great Bell* — mend #6; not a machine, a bell |
@@ -188,7 +195,7 @@ tube-nitre (a crafting salt).
 | | |
 |---|---|
 | **Temper** | τ ≈ 1.1, but wildly noisy — ±0.7 gusts on a 40-second period |
-| **Budget B** | 1,600 grains over 52 cells, *and it's the only basin with net inflow* |
+| **Budget B** | **5,720 grains** over 52 workable cells (avg τ 1.10) — *and the only basin with net inflow* |
 | **Weather** | Chaff Wind (dominant — this is the source) |
 | **Guild** | None. The **Chaffherd** passes through. |
 | **Regulator** | *The Weft Comb* — mend #3; increases Chaff Wind yield valley-wide |
@@ -219,7 +226,7 @@ drifts), curlew, the Weft ponies (feral, ignorable, occasionally follow you home
 | | |
 |---|---|
 | **Temper** | τ 0.02 – 6.0 within a few hundred metres. Extreme, banded, structured. |
-| **Budget B** | 4,200 grains over 30 cells |
+| **Budget B** | **6,000 grains** over 30 workable cells (avg τ 2.00) |
 | **Weather** | All of them, simultaneously, in different bands |
 | **Guild** | Nobody. It's been sealed for eighty years. |
 | **Regulator** | *The Kiln itself* — mend #7, the finale, and you choose what to do with it |

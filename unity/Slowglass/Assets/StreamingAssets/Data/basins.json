@@ -1,0 +1,92 @@
+{
+  "$schema": "./schema/basins.schema.json",
+  "_comment": "The seven basins. `budget_grains` is the CONSERVED temper pool over `workable_cells` (1 grain = 0.01 tau-cell, so budget = cells * tau_natural * 100). `wind_index` orders the prevailing west-to-east drift used by ladle spill and Chaff Wind deposition.",
+
+  "basins": [
+    {
+      "id": "hearthfall", "name": "Hearthfall", "altitude_m": 1100,
+      "workable_cells": 34, "tau_natural": 1.00, "budget_grains": 3400,
+      "tau_range": [0.85, 1.15],
+      "wind_index": 2, "has_market": true, "storage_decay": false,
+      "regulator": "hearthstone",
+      "weather_weights": { "even_rain": 0.45, "chaff_wind": 0.10, "stillfall": 0.15, "fever_haze": 0.05, "clear": 0.25 },
+      "native_species": ["table_pea", "ash_pear", "hearth_thyme", "roof_lichen"],
+      "notes": "Stable baseline. The player can always retreat here. Safety without a safe room."
+    },
+    {
+      "id": "rimewick", "name": "The Rimewick", "altitude_m": 1500,
+      "workable_cells": 41, "tau_natural": 0.30, "budget_grains": 1230,
+      "tau_range": [0.12, 0.45],
+      "wind_index": 0, "has_market": false, "storage_decay": false,
+      "regulator": "rime_governor",
+      "weather_weights": { "even_rain": 0.08, "chaff_wind": 0.02, "stillfall": 0.55, "fever_haze": 0.00, "clear": 0.35 },
+      "native_species": ["century_fruit", "glacier_glass_lichen", "rime_moss", "snowbell", "deepwort", "slow_hare"],
+      "special": { "osha_bowl_tau": 0.02, "wind_shadow": true },
+      "notes": "Deliberately temper-POOR: 1230 grains over 41 cells. You cannot speed it up much even if you want to, because the budget isn't there. Patience is structural, not moralised."
+    },
+    {
+      "id": "cinderstep", "name": "The Cinderstep", "altitude_m": 800,
+      "workable_cells": 26, "tau_natural": 3.50, "budget_grains": 9100,
+      "tau_range": [2.40, 4.80],
+      "wind_index": 3, "has_market": false, "storage_decay": true,
+      "regulator": "damper",
+      "weather_weights": { "even_rain": 0.10, "chaff_wind": 0.30, "stillfall": 0.00, "fever_haze": 0.35, "clear": 0.25 },
+      "native_species": ["ashweed", "quickvine", "blister_melon", "tenday_oak", "emberkin", "kettle_fly"],
+      "notes": "Temper-RICH and the main donor basin. Drawing tau down here is profitable AND makes Cinderstep worse at its own job — the tradeoff is real."
+    },
+    {
+      "id": "sough", "name": "The Sough", "altitude_m": 800,
+      "workable_cells": 38, "tau_natural": 1.10, "budget_grains": 4180,
+      "tau_range": [0.60, 1.60],
+      "wind_index": 4, "has_market": false, "storage_decay": false,
+      "regulator": "bellows",
+      "weather_weights": { "even_rain": 0.50, "chaff_wind": 0.05, "stillfall": 0.05, "fever_haze": 0.10, "clear": 0.30 },
+      "native_species": ["sough_reed", "drowned_pear", "water_thyme", "fen_iris", "breath_mussel", "heron"],
+      "oscillation": { "amplitude": 0.50, "period_hours": 6.0, "retunable_range_hours": [4.0, 18.0] },
+      "notes": "tau = tau_natural + amplitude * sin(2*pi*t/period). Mending the Bellows lets the player retune the period — the most expressive tool in the game."
+    },
+    {
+      "id": "bellhollow", "name": "Bellhollow", "altitude_m": 600,
+      "workable_cells": 44, "tau_natural": 1.00, "budget_grains": 4400,
+      "tau_range": [0.40, 2.60],
+      "wind_index": 5, "has_market": false, "storage_decay": false,
+      "regulator": "great_bell",
+      "weather_weights": { "even_rain": 0.00, "chaff_wind": 0.00, "stillfall": 0.00, "fever_haze": 0.00, "clear": 1.00 },
+      "native_species": ["hollow_fungus", "tube_nitre", "cave_cricket", "blind_newt"],
+      "special": { "sound_coupling": 0.42, "chambers": 3, "hung_bells_max": 12 },
+      "notes": "Underground, so no weather. Instead tau couples to sound amplitude at sound_coupling. Hung bells give PERMANENT per-chamber tau — the only precise placement in the game."
+    },
+    {
+      "id": "weft", "name": "The Weft", "altitude_m": 1500,
+      "workable_cells": 52, "tau_natural": 1.10, "budget_grains": 5720,
+      "tau_range": [0.40, 1.80],
+      "wind_index": 1, "has_market": false, "storage_decay": false,
+      "regulator": "weft_comb",
+      "weather_weights": { "even_rain": 0.15, "chaff_wind": 0.50, "stillfall": 0.10, "fever_haze": 0.00, "clear": 0.25 },
+      "native_species": ["heather", "cotton_sedge", "curlew", "chaff_moth", "weft_pony"],
+      "special": { "gust_amplitude": 0.70, "gust_period_seconds": 40, "net_inflow": true },
+      "notes": "The mine. The ONLY basin with net temper inflow. Also the sink end of the spill circulation — wasted temper eventually blows back here."
+    },
+    {
+      "id": "kiln", "name": "The Kiln", "altitude_m": 1900,
+      "workable_cells": 30, "tau_natural": 2.00, "budget_grains": 6000,
+      "tau_range": [0.02, 6.00],
+      "wind_index": 6, "has_market": false, "storage_decay": true,
+      "regulator": "the_kiln",
+      "weather_weights": { "even_rain": 0.20, "chaff_wind": 0.20, "stillfall": 0.20, "fever_haze": 0.20, "clear": 0.20 },
+      "native_species": [],
+      "special": { "banded": true, "band_width_m": 45, "locked_until_regulator": "rime_governor" },
+      "notes": "NO native species. Nothing lives here — that is a plot point, not set dressing. The Kiln still runs, averaging tau so violently across metres that no organism can complete any process."
+    }
+  ],
+
+  "circulation": {
+    "_comment": "Ladle spill and Chaff Wind move temper between basins along wind_index order (west to east). This makes the valley a slow circulatory system rather than seven sealed boxes.",
+    "spill_drift_target": "next_higher_wind_index",
+    "chaff_wind_deposit_grains": [40, 90],
+    "chaff_wind_target": "leeward_of_source",
+    "annual_net_eastward_drift_grains": 180,
+    "weft_replenishment_grains_per_year": 180,
+    "_comment_equilibrium": "Replenishment is set equal to net drift so the valley sits in rough equilibrium at zero player action. sim/tests.py asserts no basin can be permanently starved."
+  }
+}

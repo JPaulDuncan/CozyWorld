@@ -1,0 +1,98 @@
+{
+  "$schema": "./schema/constants.schema.json",
+  "_comment": "Global tunables. SINGLE SOURCE OF TRUTH. Read by Slowglass.Core (C#) and sim/ (Python). Never duplicate any of these values in code.",
+
+  "temper": {
+    "tau_min": 0.02,
+    "tau_max": 8.0,
+    "tau_even": 1.0,
+    "grains_per_tau_cell": 100.0,
+    "_comment_grains": "1 grain = 0.01 tau-cell. A cell resting at tau=1.0 holds 100 grains.",
+    "cell_size_metres": 32.0,
+    "band_margin_fraction": 0.15,
+    "_comment_band": "Habitat band falloff: growth smoothsteps 1->0 over margin = band_width * band_margin_fraction outside [lo,hi]."
+  },
+
+  "growth": {
+    "depth_tau_exponent": 0.5,
+    "_comment_depth": "dD/dt = r * tau^(-depth_tau_exponent) * band(tau). Slow time accrues Depth faster.",
+    "yield_tau_exponent": 0.5,
+    "_comment_yield": "units harvested = base_yield * tau^yield_tau_exponent, rounded down, min 1. Fast time gives more units.",
+    "growth_tau_exponent": 1.0,
+    "_comment_growth": "dG/dt = (tau^growth_tau_exponent / T) * band(tau). Harvest at G >= 1."
+  },
+
+  "value": {
+    "depth_exponent": 1.6,
+    "depth_pivot": 5.0,
+    "_comment": "price = base * (D / depth_pivot)^depth_exponent * demand. Normalised so D=5 sells at exactly base."
+  },
+
+  "player": {
+    "ballast_base": 0.35,
+    "ballast_with_ballast_bead": 0.72,
+    "_comment_ballast": "tau_player = 1 + (tau_local - 1) * (1 - ballast).",
+    "temper_sickness_threshold_hours": 6.0,
+    "_comment_sickness": "Cumulative subjective hours at |tau_player - 1| > 1.5 before temper-sickness. Resolved by sleeping. Never fatal."
+  },
+
+  "clock": {
+    "real_minutes_per_day": 21.0,
+    "hours_per_day": 24,
+    "days_per_firing": 28,
+    "firings": ["greenware", "bisque", "glaze", "anneal"],
+    "firing_tau_bias": {
+      "greenware": 0.30,
+      "bisque": 0.0,
+      "glaze": 0.0,
+      "anneal": -0.40
+    },
+    "_comment_bias": "Valley-wide additive drift on basin natural tau, applied as a target the field relaxes toward. Does NOT create or destroy grains; it is applied by scaling basin budget and is logged as seasonal inflow/outflow."
+  },
+
+  "market": {
+    "global_demand_floor": 0.22,
+    "saturation_decay_model": "halflife",
+    "standing_order_count": [3, 5],
+    "standing_order_bonus_range": [1.2, 1.6],
+    "shipping_fee_no_market_basin": 0.13
+  },
+
+  "chaff_trade": {
+    "chaffherd_buys_at_marks_per_grain": 0.4,
+    "chaffherd_sells_at_marks_per_grain": 6.0,
+    "_comment": "15x spread. Deliberate. Buying temper with money must never be a strategy — see docs/04 section 1."
+  },
+
+  "regard": {
+    "max": 5.0,
+    "gift_deep_threshold": 6.0,
+    "gift_deep_value": 0.30,
+    "gift_shallow_value": 0.02,
+    "gift_disliked_value": -0.10,
+    "long_table_dish_value": 0.25,
+    "mend_in_basin_value": 0.50,
+    "weekly_gift_cap": 0.60
+  },
+
+  "storage": {
+    "depth_decay_per_hour_at_tau": 0.012,
+    "_comment": "Stored goods lose Depth at depth_decay_per_hour_at_tau * max(0, tau - 1.0) per hour. Zero at or below tau=1. Blocked entirely by the Ashheart charm."
+  },
+
+  "weather": {
+    "chaff_wind_mean_interval_days": 2.5,
+    "even_rain_relax_per_hour": 0.08,
+    "fever_haze_multiplier": 2.2,
+    "stillfall_tau_ceiling": 0.6,
+    "long_even_per_year": 1
+  },
+
+  "variance_score": {
+    "entropy_bins": 12,
+    "entropy_weight": 0.55,
+    "fit_weight": 0.45,
+    "target_for_finale": 62.0,
+    "_comment": "Variance = sum over basins of (entropy_weight * H_norm + fit_weight * native_band_fit) * 100 / basin_count."
+  }
+}

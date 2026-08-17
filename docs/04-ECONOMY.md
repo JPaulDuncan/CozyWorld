@@ -95,9 +95,21 @@ Three consequences that make this good design rather than just tidy algebra:
    skill is knowing them.
 2. **You cannot put every crop at its sweet spot,** because temper is conserved (§3). Allocation across
    a scarce budget is the actual strategy layer.
-3. **Depth gates override revenue optimality.** Annealing glaze needs D ≥ 6; if `τ_cap` for that recipe
-   yields D = 5.2, you must run it *below* its revenue optimum to make the thing at all. **Sometimes
-   the profitable play and the necessary play are different**, which is the entire point of pillar P2.
+3. **The necessary crop is rarely the profitable crop.** Note carefully what the algebra does *not*
+   say: within a single crop, `τ_cap` is where Depth hits its cap, so the revenue optimum and the
+   maximum-Depth point coincide. There is no within-crop tension between profit and quality.
+   (I initially claimed there was; the algebra says otherwise. See `docs/08` Finding-1.)
+
+   The tension is at the **portfolio** level, and it is sharper for it. Century-fruit at its own
+   optimum earns roughly a third of what table-peas earn per plot-hour — it is simply a bad crop by
+   revenue. But it is the only source of the D≥8 material the finale needs, and every hour it occupies
+   a Rimewick plot is an hour that plot is doing nothing else. **You grow it because you need it, not
+   because it pays**, and it competes for the same conserved temper as everything that does pay.
+
+4. **Commitment cost.** A slow plot is *occupied* for a long time. A 900-hour century-fruit at τ=0.16
+   locks that plot for ~234 in-game days. When a standing order arrives on Berrin's board, your deep
+   plots cannot answer it. Slow play buys Depth with **flexibility**, and that cost never appears in
+   the ⌾/hour figure — which is exactly why the ⌾/hour figure is not the whole game.
 
 > The sim reports actual per-crop `τ_cap` values and confirms no single crop dominates a portfolio.
 > See `docs/08` Finding-3 and `sim/reports/`.
