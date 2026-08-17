@@ -172,3 +172,56 @@ state, accessibility as three in-game routes rather than a settings tab, and an 
 list. Plus an interactive mockup of all five surfaces.
 
 **State:** 47/47 assertions, linter clean, A10 closed.
+
+---
+
+## Iteration 4 — The tutorial, and being wrong in public
+
+**The correction.** A user said the gameplay was not obvious and asked for a tutorial. `docs/10` §7
+was, at that moment, titled *"How a player learns temper **without a tutorial**"* and I had written it
+with some pride. So before defending it I counted: what does the game actually require, and what do
+those four affordances actually teach?
+
+Fourteen concepts required. The laundry, the cat, the tally-post and the walk down to the Cinderstep
+all teach **the same one** — rate varies by place. Coverage was 1 of 14. The thirteen with nothing at
+all included conservation (the entire strategy layer), the growth-versus-Depth tradeoff (the entire
+quality axis), habitat bands (which cause the game's worst failure state), and processing (the actual
+answer to market saturation).
+
+"No tutorial" was a stance, not a design. It reads well in a document and loses players in the first
+hour. Worth naming why it was seductive: the four affordances are genuinely good, and being good made
+them feel sufficient. Elegance is not coverage.
+
+**What I built.** Fourteen beats, one concept each, in `tutorial.json` so the pacing is data the test
+suite can check. The frame is that you inherit a half-filled apprentice's almanac in someone else's
+handwriting — which solves the voice problem, explains why the menu is a book, and makes the tutorial
+the same object you will use for forty hours. Sixty hours later you find out whose it was: Osha's,
+from before she cracked the Kiln. You have been reading her handwriting since day two, and you are
+carrying it when you finally sit down in front of her.
+
+**The beat I care about most is Day 3.** You ladle temper into your pea bed. It comes out of the
+neighbour's. Their beans go slow, and Pell — who is eight — asks in front of you: *"You made your peas
+fast. Why did my mum's beans go slow?"* Nobody is angry, nothing is lost, and you can undo it. But you
+did that and you can see you did that. Conservation cannot be taught as a rule in a menu; it has to be
+a consequence you caused and a child noticed.
+
+**The escalation ladder** is the part that most directly answers the criticism. Ambient cue always
+running; at 2 minutes a margin note; at 5 minutes Kettle gets up and walks to the place that matters;
+at 9 minutes the nearest NPC says it plainly; at 14 minutes the Almanac states the objective with the
+key to press. It is diegetic for as long as that works and then **it stops being precious.** Plus a
+first-run question in plain language — *"How much would you like the valley to explain itself?"* — with
+a plain mode that withholds nothing.
+
+**Verified:** 20 new assertions. Every concept taught before the game demands it, at most three in the
+first hour, no two critical beats within twenty minutes, ladder ordered and ending in plain words
+inside fifteen minutes, all four guardrails present, weather-dependent beats scheduled rather than
+rolled, and every teacher, crop and basin referenced actually existing in the shipped content. 67/67.
+
+**Method note, since this is the second time it has happened.** F22 came from implementing a system I
+had already designed; F23 came from auditing a system against what it *demands of a player* rather
+than what it *says about itself*. Both were invisible to careful re-reading. The pattern is that
+documents are very good at hiding the difference between a position and a design.
+
+**Still unverified, and it is the whole thing:** whether Day 3 lands. If *"why did my mum's beans go
+slow?"* does not teach conservation, the strategy layer never lands either. That is now the highest-
+value playtest in the project and it is one question to one person.

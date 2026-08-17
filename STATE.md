@@ -29,19 +29,20 @@
 | 0 | Repo scaffold, resume ledger, development plan | ✅ done | `STATE.md`, `docs/00-DEVELOPMENT-PLAN.md` |
 | 1 | Design docs — GDD, world, lore, economy, charms | ✅ done | `docs/01`–`docs/05`, `docs/09` |
 | 2 | Content data (JSON, single source of truth) | ✅ done | `unity/Slowglass/Assets/StreamingAssets/Data/*.json` |
-| 3 | Unity project + C# (`Slowglass.Core` pure, `Slowglass.Unity` adapters) | ✅ done | `unity/Slowglass/` — 17 files, linter clean |
-| 4 | Python reference simulator + balance tests | ✅ done | `sim/` — 47/47 assertions pass |
+| 3 | Unity project + C# (`Slowglass.Core` pure, `Slowglass.Unity` adapters) | ✅ done | `unity/Slowglass/` — 18 files, linter clean |
+| 4 | Python reference simulator + balance tests | ✅ done | `sim/` — 67/67 assertions pass |
 | 5 | Static C# linter, run + fix findings | ✅ done | `tools/csharp_lint.py` — verified vs 4 planted defects |
 | 6 | Adversarial review, gap list, corrections, re-verify | ✅ done | `docs/08` — 22 findings fixed, 10 accepted with reasons |
 | 7 | Commit, push | ✅ done | branch pushed |
 | 8 | User interface design + Almanac observation model | ✅ done | `docs/10`, `Core/Almanac.cs` — closed gap A10, produced F22 |
+| 9 | Tutorial & onboarding | ✅ done | `docs/11`, `tutorial.json`, `Core/Tutorial.cs` — F23; coverage went 1/14 → 14/14 |
 
 ---
 
 ## Verification — run these to confirm the state
 
 ```bash
-python3 -m sim.tests                  # 47/47 balance assertions over the shipped JSON
+python3 -m sim.tests                  # 67/67 assertions over the shipped JSON
 python3 -m sim.run                    # regenerates sim/reports/balance.md
 python3 tools/csharp_lint.py unity/   # clean
 python3 tools/gen_content_tables.py   # regenerates docs/07 from the JSON
@@ -52,6 +53,9 @@ python3 -m sim.tune --write           # re-derives all base prices after a speci
 
 Nothing is half-finished. Ranked follow-ups, all from `docs/08` §3 and §5:
 
+- [ ] **Playtest Day 3** — the "why did my mum's beans go slow?" beat. If conservation does not land
+      there, the strategy layer never lands, and nothing else in the design compensates. This is now
+      the highest-value unknown in the project.
 - [ ] **A1** Scope down to a three-basin vertical slice (Hearthfall + Cinderstep + Weft). This is the
       most important open item — the full design is a 4-6 year, 40-person project and says so.
 - [ ] **A3** Renormalise Variance to exclude native-less basins (the Kiln gets 6.4 points free).

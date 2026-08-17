@@ -1,0 +1,183 @@
+{
+  "$schema": "./schema/tutorial.schema.json",
+  "_comment": "The First Week. Every concept the game requires, when it is taught, and when the game first demands it. sim/tests.py asserts taught_at_hour < required_by_hour for all of them — a concept the player needs before anyone has explained it is a design bug, not a difficulty setting.",
+
+  "_frame": "You inherit an apprentice's almanac, half-filled, in someone else's hand. The early pages are their own apprentice notes — how to feel ground, how to hold a ladle, what they got wrong. You do not find out whose it is until the Rimewick. It is Osha Tallowmere's, from sixty years before she cracked the Kiln. The tutorial is written by the person you will spend the whole game trying to reach, and you are carrying her handwriting when you finally sit down in front of her.",
+
+  "hint_modes": {
+    "default": "diegetic",
+    "modes": {
+      "off": "No escalation. Ambient cues only. For players who want to be lost on purpose.",
+      "diegetic": "Escalates through in-world channels — margin notes, the cat, an NPC remark — before ever stating a mechanic plainly.",
+      "plain": "States the objective in plain words immediately. Chosen at any time, no penalty, no achievement withheld."
+    },
+    "_note": "The mode is a first-run question asked in plain language ('How much would you like the valley to explain itself?'), changeable at any time. A player who is stuck must never be stuck because of a stance the designer took."
+  },
+
+  "escalation": [
+    { "after_minutes": 0,  "kind": "ambient",        "text": "The world cue is always running — laundry, smoke, motes, the plant's own posture." },
+    { "after_minutes": 2,  "kind": "almanac_margin", "text": "A line surfaces in the margin of the open Almanac page, in the previous apprentice's hand." },
+    { "after_minutes": 5,  "kind": "kettle",         "text": "Kettle gets up, walks to the place that matters, and sits down again." },
+    { "after_minutes": 9,  "kind": "npc_line",       "text": "The nearest NPC says the thing plainly, unprompted, without condescension." },
+    { "after_minutes": 14, "kind": "explicit",       "text": "The Almanac states the objective in plain words, with the key to press." }
+  ],
+
+  "concepts": [
+    { "id": "c_rate_varies",  "name": "Rate varies by place",              "required_by_hour": 0.4,  "why_hard": "Nothing in the player's experience of other games suggests that time itself is terrain." },
+    { "id": "c_loop",         "name": "Sow, tend, harvest, sell",          "required_by_hour": 0.6,  "why_hard": "Not hard. Deliberately first, so there is one familiar thing to stand on." },
+    { "id": "c_feel",         "name": "You can read temper",               "required_by_hour": 1.0,  "why_hard": "The quantity is invisible and has no analogue in the player's hands." },
+    { "id": "c_move",         "name": "You can move temper",               "required_by_hour": 1.5,  "why_hard": "Terrain is normally read-only. Nothing signals that this terrain is a fluid." },
+    { "id": "c_conserved",    "name": "Moving it is zero-sum",             "required_by_hour": 2.0,  "why_hard": "THE hardest concept in the game. Every resource the player has met before is either infinite or spent — none is conserved and merely relocated." },
+    { "id": "c_ballast",      "name": "Your own tempo, and resisting it",  "required_by_hour": 2.5,  "why_hard": "That the player is also inside the simulation is genuinely surprising, and being swept along feels like a bug until it is named." },
+    { "id": "c_growth_depth", "name": "Two things accrue, in opposition",  "required_by_hour": 3.0,  "why_hard": "Two quantities on one plant, pulling opposite ways against a single dial. Invisible without a side-by-side comparison." },
+    { "id": "c_value_depth",  "name": "Deep things are worth far more",    "required_by_hour": 3.0,  "why_hard": "The curve is superlinear, so intuition badly underestimates it — Depth 10 is 40x Depth 2, not 5x." },
+    { "id": "c_bands",        "name": "Outside its band, growth is zero",  "required_by_hour": 4.0,  "why_hard": "Produces the game's worst failure state: a plot that looks fine and is doing nothing. Reads as a bug." },
+    { "id": "c_income",       "name": "Chaff Wind is where temper comes from", "required_by_hour": 5.0, "why_hard": "Until this lands, conservation feels like a cage rather than a budget." },
+    { "id": "c_community",    "name": "The Long Table, and Regard",        "required_by_hour": 6.0,  "why_hard": "Not hard, but easy to never notice, because nothing demands it." },
+    { "id": "c_sweet_spot",   "name": "Each crop has an optimal temper",   "required_by_hour": 10.0, "why_hard": "Requires holding the growth/Depth tradeoff and the Depth cap in mind at once. Optional for finishing; essential for playing well." },
+    { "id": "c_processing",   "name": "Value-add dodges your own market",  "required_by_hour": 12.0, "why_hard": "The actual answer to saturation, and completely non-obvious — it looks like a crafting flourish, not an economic escape." },
+    { "id": "c_variance",     "name": "Variance is the win condition",     "required_by_hour": 30.0, "why_hard": "Runs against every instinct the genre trains. Players arrive expecting to tidy the valley into uniformity." }
+  ],
+
+  "beats": [
+    {
+      "id": "b_laundry", "day": 1, "taught_at_hour": 0.1, "teaches": "c_rate_varies",
+      "teacher": "the world",
+      "line": null,
+      "objective": "Walk down to the third terrace.",
+      "verify": "player_reached:hearthfall_terrace_3",
+      "staging": "Two washing lines, four metres apart. The left one is bone dry and snapping in the wind. The right one is still dripping. Nobody says anything about it. Pell is sitting on the wall between them, kicking his heels.",
+      "why_it_works": "It is the first thing you see, it is unremarkable domestic detail, and it is impossible to un-notice once you have looked at it twice."
+    },
+    {
+      "id": "b_peas", "day": 1, "taught_at_hour": 0.3, "teaches": "c_loop",
+      "teacher": "berrin_cove",
+      "line": "Table-peas. Put them in, come back tomorrow, bring them to me. That is the whole of it, and you can eat the mistakes.",
+      "objective": "Sow table-peas. Come back tomorrow and harvest them.",
+      "verify": "harvested:table_pea:1",
+      "staging": "A single prepared bed on your own terrace. Berrin walks you to it and leaves.",
+      "why_it_works": "One familiar loop to stand on before anything strange happens. A player who has grown one thing has a baseline against which everything later is a deviation."
+    },
+    {
+      "id": "b_feel", "day": 2, "taught_at_hour": 0.8, "teaches": "c_feel",
+      "teacher": "the almanac",
+      "line": "Hold your hand out flat and wait. You are not feeling for warm or cold. You are feeling for how fast.",
+      "objective": "Feel the ground by the dry washing line, then by the wet one.",
+      "verify": "felt_two_cells_differing_by:0.25",
+      "staging": "The Almanac falls open at a page you have not read, in the previous apprentice's hand, with a small drawing of a flat palm. Feeling the two cells produces two audibly different hums.",
+      "why_it_works": "It sends you back to the thing you already noticed and gives you an instrument for it. The concept arrives second, as confirmation, not as instruction."
+    },
+    {
+      "id": "b_ladle", "day": 3, "taught_at_hour": 1.4, "teaches": "c_move",
+      "teacher": "the almanac",
+      "line": "Draw is pulling. Pour is pushing. It is heavier than it looks and you will spill, and everyone spills.",
+      "objective": "Draw from the quick ground and pour it onto your pea bed.",
+      "verify": "ladle_pour_completed:1",
+      "staging": "Your first Cupped Hand. Drawing visibly cools the source cell — its haze slows, its motes thin — and you watch a fraction of what you poured miss and blow away downwind.",
+      "why_it_works": "Spill is shown, never stated. A player who watches temper blow off their ladle in the first minute of owning one never needs the loss percentage explained."
+    },
+    {
+      "id": "b_conserved", "day": 3, "taught_at_hour": 1.7, "teaches": "c_conserved",
+      "teacher": "pell",
+      "line": "You made your peas fast. Why did my mum's beans go slow?",
+      "objective": "Look at the bed you drew from.",
+      "verify": "player_inspected_source_cell",
+      "staging": "The cell you drew from is the neighbour's. Their crop is visibly slower — and it was fine an hour ago. Pell asks the question in front of you, without accusation, because he is eight and genuinely wants to know.",
+      "why_it_works": "THE critical beat. Conservation is taught as a CONSEQUENCE you caused and a child noticed, not as a rule in a menu. Nobody is angry. Nothing is lost. But you did that, and you can see you did that.",
+      "critical": true
+    },
+    {
+      "id": "b_ballast", "day": 4, "taught_at_hour": 2.0, "teaches": "c_ballast",
+      "teacher": "muri_ashgate",
+      "line": "You will feel it pulling. Everyone does at first. Lean against it — that is all ballast is, leaning.",
+      "objective": "Walk into the Cinderstep and stand there for a while.",
+      "verify": "player_time_in_basin:cinderstep:0.25",
+      "staging": "Your first steps into fever ground. Your own animation quickens, your stamina drains faster, and the pear in your bag starts going soft. Muri talks fast because she lives here.",
+      "why_it_works": "Being swept along reads as a bug until it is named. Naming it in the moment it happens converts confusion into a mechanic."
+    },
+    {
+      "id": "b_two_pots", "day": 4, "taught_at_hour": 2.4, "teaches": "c_growth_depth",
+      "teacher": "the almanac",
+      "line": "Same seed, same day, two beds. I set one quick and one slow to see what I would get. I got two different things.",
+      "objective": "Sow the same crop in two beds, one quick and one slow. Harvest both.",
+      "verify": "harvested_same_species_at_two_tempers",
+      "staging": "The quick bed finishes first and gives a heap of small pale peas. The slow bed takes three times as long and gives four, dark and heavy. They sit side by side in your hands.",
+      "why_it_works": "The tradeoff is INVISIBLE without a controlled comparison, so the tutorial performs the experiment rather than describing the result. The player runs it themselves and holds both outcomes.",
+      "critical": true
+    },
+    {
+      "id": "b_chalk", "day": 4, "taught_at_hour": 2.8, "teaches": "c_value_depth",
+      "teacher": "berrin_cove",
+      "line": "Eleven for the heap. Forty-two for the four. No, I have not made a mistake. Feel the weight of one.",
+      "objective": "Sell both harvests.",
+      "verify": "sold_two_lots_of_differing_depth",
+      "staging": "Berrin chalks both prices without comment and lets the numbers do it. The superlinear curve arrives as a surprise at the till.",
+      "why_it_works": "Intuition badly underestimates a 1.6 exponent. Being paid four times more for a third as many things is the only way that lands."
+    },
+    {
+      "id": "b_nothing", "day": 5, "taught_at_hour": 3.5, "teaches": "c_bands",
+      "teacher": "muri_ashgate",
+      "line": "It is not sulking, it is not sick, and you have not done anything wrong. It just will not take here. Bring it down to me.",
+      "objective": "Plant the ashweed seed at home. Then take it to the Cinderstep.",
+      "verify": "planted_out_of_band_then_in_band",
+      "staging": "The ashweed goes in on your terrace and does NOTHING — leaves folded, colour drained, a dry rustle when you walk past. The Almanac writes 'nothing, at 1.00' in your own hand. Carried down to fever ground it explodes.",
+      "why_it_works": "Deliberately induces the game's worst failure state under supervision, while the player still trusts the game — so that when it happens for real in hour nine they recognise it instead of filing a bug.",
+      "critical": true
+    },
+    {
+      "id": "b_wind", "day": 6, "taught_at_hour": 4.5, "teaches": "c_income",
+      "teacher": "chaffherd",
+      "line": "It comes in off the west most days. Stand in a hollow, hold it open, and let it fill.",
+      "objective": "Harvest chaff during a Chaff Wind on the Weft.",
+      "verify": "chaff_collected:40",
+      "staging": "The first Chaff Wind is scheduled, not random — it arrives on day six whatever else is happening. Gold motes pile into drifts against the walls.",
+      "why_it_works": "Until this lands, conservation feels like a cage. This is the beat that turns it into a budget, and it must not be left to chance."
+    },
+    {
+      "id": "b_table", "day": 7, "taught_at_hour": 5.5, "teaches": "c_community",
+      "teacher": "berrin_cove",
+      "line": "Put it anywhere. Somebody will eat it and somebody will ask who made it.",
+      "objective": "Cook a dish and leave it on the Long Table.",
+      "verify": "dish_placed_on_long_table",
+      "staging": "Sixty metres of table under a slate roof, with other people's dishes already on it. The week closes with a meal you did not have to attend.",
+      "why_it_works": "Nothing in the game demands the Long Table, so a player can miss it entirely for twenty hours. One scripted use is enough to make it visible forever."
+    },
+    {
+      "id": "b_cross", "taught_at_hour": 8.0, "teaches": "c_sweet_spot",
+      "teacher": "the almanac",
+      "line": "Third time I grew these I stopped guessing and marked it. There is a place on the dial where it stops getting better and starts costing you days.",
+      "objective": "Grow one crop to its full Depth. The Almanac marks the spot.",
+      "verify": "almanac_plate_reached:mastered",
+      "staging": "The species plate gains a small red cross and a number. The page was blank when you inherited it; you filled that in.",
+      "why_it_works": "Arrives only after the player has grown the same thing several ways, so it formalises an intuition instead of front-loading a formula."
+    },
+    {
+      "id": "b_brandy", "taught_at_hour": 11.0, "teaches": "c_processing",
+      "teacher": "berrin_cove",
+      "line": "I cannot take another pear this week and you know it. Bring me something that is not a pear.",
+      "objective": "Turn a saturated crop into something else and sell that.",
+      "verify": "sold_processed_good_from_saturated_input",
+      "staging": "Triggered the first time the player floods a market — Berrin refuses the eleventh pear and points at the still. A pear and a pear-brandy saturate independently.",
+      "why_it_works": "The economic escape hatch looks like a crafting flourish. Left undiscovered, players conclude the economy is a treadmill. Triggering it on saturation means it arrives exactly when it is the answer to a problem the player currently has.",
+      "critical": true
+    },
+    {
+      "id": "b_census", "taught_at_hour": 24.0, "teaches": "c_variance",
+      "teacher": "osha",
+      "line": "Three hundred and forty. Then thirty-one. Nobody put the columns next to each other.",
+      "objective": "Read the census panes in the Kiln.",
+      "verify": "found:census_panes",
+      "staging": "Handwriting you have been reading since day two, now on a wall, in a place nothing lives.",
+      "why_it_works": "The endgame goal runs against everything the genre trains — players arrive expecting to tidy the valley into uniformity. It cannot be a late surprise; it has to be an argument the player has been quietly assembling since the first week.",
+      "critical": true
+    }
+  ],
+
+  "guardrails": {
+    "no_fail": "No tutorial beat can be failed, and none blocks play. Every one can be abandoned and returned to. The valley keeps running.",
+    "no_lockout": "The player may leave Hearthfall on day one and go anywhere. Beats fire when their conditions are met, in any order — the days are a schedule, not a corridor.",
+    "scheduled_weather": "Chaff Wind on day 6 and Even Rain on day 3 are scripted rather than rolled, so two beats that depend on weather cannot be missed by chance.",
+    "skip": "A 'I have played this before' option at first run skips to hour 6 with the first week's concepts marked taught and the Almanac pages filled to match.",
+    "replay": "Every beat's line and staging is re-readable in the Almanac forever, under 'The first week'. Nothing taught is ever unavailable again."
+  }
+}

@@ -4,13 +4,16 @@ I attacked this design as three hostile readers: a **balance exploiter** looking
 trivialises the game, a **new player** who will bounce off anything unexplained, and a **shipping
 producer** asking what this actually costs to build.
 
-Twenty-two findings were real. Every one is listed below with what happened to it. Ten more were
+Twenty-three findings were real. Every one is listed below with what happened to it. Ten more were
 found and *not* fixed; those are in §3 with reasons, because an honest "accepted, deferred" is worth
 more than a silent omission.
 
-**Two of these would have been shipping disasters** (F3 and F11). Neither was found by reading the
-design. F3 was found by the simulator; F11 was found by asking "where does this temper come from?"
-about a charm I had already written, reviewed, and committed.
+**Three of these would have been shipping disasters** (F3, F11 and F23). None was found by reading the
+design. F3 was found by the simulator; F11 by asking "where does this temper come from?" about a charm
+I had already written, reviewed and committed; and **F23 by a user telling me the gameplay was not
+obvious, which it was not.** The third is the one worth dwelling on: it was not an oversight but a
+position I had argued for in a document, and no amount of re-reading that document would have found
+it. Auditing the design against *what it demands of a player* did.
 
 ---
 
@@ -23,6 +26,7 @@ A note on method, because it matters more than the findings. Three things did ne
 | **Making the balance executable** — a simulator reading the shipped JSON | F3, F4, F5, F6, F7, F8, F10, F14, F22 |
 | **Arithmetic on my own prose** — multiplying out claims I had written in words | F13, F14, F17 |
 | **Asking "where does this come from?" of every mechanic** | F11, F12, F15 |
+| **Auditing a system against what it DEMANDS rather than what it says** | F22, F23 |
 
 Reading the documents carefully found almost nothing. Running them found everything.
 
@@ -207,6 +211,44 @@ starting crops.
 The test that caught it originally approximated from band *width*; it now enumerates the tempers a
 given ladle can actually reach, which is why it found the real constraint instead of a proxy for it.
 
+### F23 · The onboarding taught 1 of 14 concepts ⚠️
+**Severity: critical, and I defended it for two iterations.**
+
+`docs/10` §7 was headed *"How a player learns temper **without a tutorial**"* and offered four staged
+affordances: the laundry, the cat, a tally-post, and walking into the Cinderstep. The anti-pattern
+list forbade tooltips outright.
+
+Audited against what the game actually requires, **all four teach the same single concept** — that
+rate varies by place. The game needs fourteen. The thirteen with no coverage at all included every
+hard one:
+
+- **conservation** — that moving temper is zero-sum, which is the entire strategy layer and which
+  nothing in a player's experience of resources prepares them for
+- **growth vs Depth** — two quantities on one plant pulling opposite ways against a single dial
+- **habitat bands** — which produce the game's worst failure state, a plot that looks fine and is
+  doing nothing
+- **processing** — the actual answer to market saturation, without which the economy reads as a
+  treadmill
+
+I did not find this. A user told me the gameplay was not obvious, and they were right. My four
+affordances were elegant and they were doing about 7% of the job, and "no tutorial" was a **stance
+rather than a design** — the kind of purity that reads well in a document and loses players in the
+first hour. In a game with no combat and no fail states, **confusion is the only way to lose someone**,
+which makes onboarding the single highest-stakes system in it.
+
+**Fixed** with `docs/11-TUTORIAL-AND-ONBOARDING.md`, `tutorial.json`, and
+`Slowglass.Core/Tutorial.cs`: fourteen beats, one concept each, framed as an inherited apprentice's
+almanac — which turns out sixty hours later to be Osha's, so the tutorial is written by the character
+the whole game is spent trying to reach.
+
+Now asserted (20 new checks): every concept taught before the game first requires it, at most three
+in the first hour, no two critical beats within twenty minutes, an escalation ladder that ends in
+**plain words within fifteen minutes**, a plain-language mode selectable at any time with nothing
+withheld, and every teacher, crop and basin referenced actually existing.
+
+The anti-pattern list now says what it should have said: *no tooltips* stands, because floating hover
+text is bad here — but **explicit teaching is not a tooltip**, and the game does a great deal of it.
+
 ---
 
 ## 3. Findings — accepted, not fixed
@@ -270,7 +312,9 @@ specified thing in the design.
 `sound_coupling: 0.42` exists in the data. No code reads it. The entire bell-hanging system — which
 `docs/02` calls the reason Bellhollow exists — is design-only.
 
-### A9 · Roughly none of the dialogue is written
+### A9 · Roughly none of the dialogue is written *(partially reduced)*
+The tutorial's fourteen beats are now written — every teacher line, staging note and objective. That
+is the opening ninety minutes.
 Ten NPCs × four seasons × two in-game years, plus 13 Osha exchanges, plus Pell's one line per season
 doing the emotional work of the whole theme. The lore bible establishes voice; that is perhaps 3% of
 the writing job.
@@ -292,7 +336,7 @@ than it should. Wants area-weighting.
 ## 4. Current verification state
 
 ```
-python3 -m sim.tests          47/47 assertions pass
+python3 -m sim.tests          67/67 assertions pass
 python3 -m sim.run            regenerates sim/reports/balance.md from shipped JSON
 python3 tools/csharp_lint.py  clean; verified against 4 planted defects
 ```
@@ -315,6 +359,8 @@ Headline measured results:
 | Nothing needed is unmakeable | all recipe gates and all 7 Regulator costs satisfiable |
 | Every Almanac page can be completed | all 22 species reach their own depth_max in-band |
 | Every starting crop is learnable with the starting ladle | via 3 tempers, or 2 plus an overshoot |
+| Every concept is taught before the game demands it | 14 of 14, with margin |
+| Nobody waits more than 15 minutes for a plain answer | escalation ends at 14 min |
 
 ## 5. What I would check next, given more time
 

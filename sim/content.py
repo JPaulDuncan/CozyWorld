@@ -15,7 +15,8 @@ DATA_DIR = os.path.join(
     "unity", "Slowglass", "Assets", "StreamingAssets", "Data",
 )
 
-_FILES = ("constants", "species", "goods", "recipes", "basins", "charms", "world")
+_FILES = ("constants", "species", "goods", "recipes", "basins", "charms", "world",
+          "tutorial")
 
 
 @lru_cache(maxsize=1)
@@ -46,6 +47,9 @@ class Content:
         self.regulators = {r["id"]: r for r in raw["world"]["regulators"]}
         self.npcs = {n["id"]: n for n in raw["world"]["npcs"]}
         self.correspondence = raw["world"]["osha_correspondence"]
+        self.tutorial = raw["tutorial"]
+        self.concepts = {c["id"]: c for c in raw["tutorial"]["concepts"]}
+        self.beats = {b["id"]: b for b in raw["tutorial"]["beats"]}
 
         # good_id -> species that produces it (raw goods only)
         self.good_source_species = {

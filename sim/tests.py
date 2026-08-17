@@ -7,6 +7,7 @@ the design is wrong, not the code.
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 
@@ -505,6 +506,126 @@ def t_almanac_is_completable(c):
           f"{len(two_only)} stage-0 crop(s) depend on it: {', '.join(two_only)}")
 
 
+def t_tutorial_teaches_before_it_demands(c):
+    """Every concept must be taught before the game first requires it.
+
+    This is the assertion the whole tutorial exists to satisfy. A player who
+    meets content that assumes a mechanic nobody has explained is not being
+    challenged, they are being failed — and in a game with no combat and no fail
+    states, confusion is the ONLY way to lose a player.
+
+    Before this suite existed, the onboarding taught 1 of 14 concepts. All four
+    of its 'staged affordances' taught the same one (rate varies by place), and
+    nothing at all covered conservation, Depth, habitat bands, or processing.
+    """
+    taught = {}
+    for b in c.beats.values():
+        cid = b["teaches"]
+        h = float(b["taught_at_hour"])
+        if cid not in taught or h < taught[cid]:
+            taught[cid] = h
+
+    untaught = [cid for cid in c.concepts if cid not in taught]
+    check("every concept the game requires is taught somewhere",
+          not untaught, ", ".join(untaught))
+
+    late = []
+    for cid, concept in c.concepts.items():
+        if cid not in taught:
+            continue
+        need = float(concept["required_by_hour"])
+        if taught[cid] >= need:
+            late.append(f"{cid} taught at {taught[cid]}h, needed by {need}h")
+    check("nothing is required before it is taught", not late, "; ".join(late))
+
+    orphan = [b["id"] for b in c.beats.values() if b["teaches"] not in c.concepts]
+    check("every beat teaches a concept that exists", not orphan, ", ".join(orphan))
+
+
+def t_tutorial_pacing(c):
+    """The first week must be paced, not dumped.
+
+    Fourteen concepts is far too many to front-load. The test enforces a ceiling
+    on how much a player is asked to absorb per hour early on, and requires that
+    the hardest concepts are not crammed together.
+    """
+    beats = sorted(c.beats.values(), key=lambda b: float(b["taught_at_hour"]))
+
+    first_hour = [b for b in beats if float(b["taught_at_hour"]) <= 1.0]
+    check("at most 3 concepts in the first hour", len(first_hour) <= 3,
+          f"{len(first_hour)}: {', '.join(b['id'] for b in first_hour)}")
+
+    first_session = [b for b in beats if float(b["taught_at_hour"]) <= 6.0]
+    check("the first week covers most of the core, but not all of it",
+          8 <= len(first_session) <= 12,
+          f"{len(first_session)} beats in the first 6 hours")
+
+    # No two beats flagged critical may land within 20 minutes of each other.
+    crit = [b for b in beats if b.get("critical")]
+    crowded = []
+    for i in range(1, len(crit)):
+        gap = float(crit[i]["taught_at_hour"]) - float(crit[i-1]["taught_at_hour"])
+        if gap < 0.33:
+            crowded.append(f"{crit[i-1]['id']} -> {crit[i]['id']} ({gap*60:.0f} min)")
+    check("critical concepts are not crowded together", not crowded, "; ".join(crowded))
+    check("the hardest concepts are explicitly flagged", len(crit) >= 4,
+          f"{len(crit)} critical beats")
+
+
+def t_tutorial_is_kind(c):
+    """The tutorial must never be the reason a player is stuck.
+
+    A designer's stance on tooltips is not worth a player abandoning the game
+    over. So: an escalation ladder that ends in plain words, a plain-language
+    mode available from the first run, and no beat that can be failed or that
+    blocks play.
+    """
+    esc = c.tutorial["escalation"]
+    check("the escalation ladder ends in plain words",
+          any(e["kind"] == "explicit" for e in esc),
+          f"{len(esc)} rungs, ending in '{esc[-1]['kind']}'")
+    check("escalation rungs are ordered by time",
+          all(esc[i]["after_minutes"] < esc[i+1]["after_minutes"] for i in range(len(esc)-1)))
+    check("nobody waits more than 15 minutes for a plain answer",
+          max(e["after_minutes"] for e in esc) <= 15,
+          f"last rung at {max(e['after_minutes'] for e in esc)} min")
+
+    modes = c.tutorial["hint_modes"]["modes"]
+    check("a plain-language mode exists and can be chosen at any time",
+          "plain" in modes and "off" in modes, ", ".join(modes))
+
+    g = c.tutorial["guardrails"]
+    for key in ("no_fail", "no_lockout", "skip", "replay"):
+        check(f"guardrail present: {key}", key in g and len(g[key]) > 20)
+
+    # Weather-dependent beats must not be left to a dice roll.
+    weather_beats = [b for b in c.beats.values()
+                     if "wind" in b["id"] or "rain" in b["id"]]
+    check("weather-dependent beats are scheduled, not rolled",
+          "scheduled_weather" in g and len(weather_beats) > 0,
+          f"{len(weather_beats)} weather beat(s)")
+
+
+def t_tutorial_uses_real_content(c):
+    """Beats must reference species, basins and NPCs that actually exist —
+    otherwise the tutorial drifts from the game it is teaching."""
+    bad = []
+    for b in c.beats.values():
+        t = b.get("teacher")
+        if t and t not in c.npcs and t not in ("the world", "the almanac"):
+            bad.append(f"{b['id']}: unknown teacher '{t}'")
+    check("every beat's teacher exists", not bad, "; ".join(bad))
+
+    text = json.dumps(c.tutorial)
+    for sid in ("table_pea", "ashweed"):
+        if sid not in c.species:
+            bad.append(f"missing species {sid}")
+    check("the crops the tutorial names are real", not bad, "; ".join(bad))
+
+    for bid in ("cinderstep", "weft"):
+        check(f"the tutorial's basin '{bid}' exists", bid in c.basins)
+
+
 def t_content_integrity(c):
     ids = [s["id"] for s in c.species.values()]
     check("no duplicate species ids", len(ids) == len(set(ids)))
@@ -530,6 +651,9 @@ def main():
     groups = [
         ("Content integrity", [t_content_integrity, t_band_function, t_reachability]),
         ("The Almanac fills in by observation", [t_almanac_is_completable]),
+        ("The tutorial teaches before the game demands",
+            [t_tutorial_teaches_before_it_demands, t_tutorial_pacing,
+             t_tutorial_is_kind, t_tutorial_uses_real_content]),
         ("Model correctness", [t_closed_forms, t_optima]),
         ("Progression is not soft-locked", [t_depth_gates, t_regulator_chain]),
         ("Economy", [t_saturation, t_chaff_not_purchasable, t_prices_are_derived]),

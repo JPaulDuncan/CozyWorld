@@ -188,10 +188,20 @@ design is about rate. The absence does the work, and no UI element explains this
 
 ---
 
-## 7. How a player learns temper without a tutorial
+## 7. How a player learns temper
 
-The single hardest UX problem in the game. No tooltips, no "press F to Feel" popups. Four staged
-affordances instead:
+> **Superseded — see `docs/11-TUTORIAL-AND-ONBOARDING.md`.**
+>
+> This section originally read *"how a player learns temper **without a tutorial**"* and offered only
+> the four affordances below. Audited against what the game actually requires, all four teach the
+> **same single concept** — that rate varies by place — and the game needs fourteen. Coverage was
+> 1 of 14, and the thirteen missing included conservation, the growth/Depth tradeoff, habitat bands,
+> and processing.
+>
+> "No tutorial" was a stance, not a design. The four affordances are good and survive as beats 1 and 6
+> of *The First Week*; the position they were serving does not.
+
+The four ambient affordances, which still open the game:
 
 1. **Minute 1 — laundry.** Hearthfall is strung with washing lines. Adjacent lines dry at visibly
    different rates. Nobody mentions it. It is simply the first thing you see, and it plants that
@@ -262,7 +272,9 @@ Not from flourish. From five moments the systems produce for free:
 - **No minimap, no waypoint markers, no quest arrows.** The valley is built to be navigable by
   landmark and you can see everywhere you will ever go from the first minute.
 - **No damage numbers, no XP popups, no level-up fanfare.** There are no levels.
-- **No tooltips explaining mechanics.** If it needs a tooltip, it needs a better world cue.
+- **No tooltips explaining mechanics.** Floating hover text is genuinely bad here — but note that
+  *explicit teaching is not a tooltip*. The game teaches a great deal, deliberately and in fiction,
+  and its hint ladder ends in plain words with the key to press. See `docs/11`.
 - **No "!" over NPC heads.** You find out people need things by talking to them.
 - **No inventory Tetris.** Slots are generous; management is not the game.
 - **No timed pop-ups, no daily login, no notification badges.**
