@@ -4,7 +4,7 @@ I attacked this design as three hostile readers: a **balance exploiter** looking
 trivialises the game, a **new player** who will bounce off anything unexplained, and a **shipping
 producer** asking what this actually costs to build.
 
-Twenty-one findings were real. Every one is listed below with what happened to it. Eleven more were
+Twenty-two findings were real. Every one is listed below with what happened to it. Ten more were
 found and *not* fixed; those are in §3 with reasons, because an honest "accepted, deferred" is worth
 more than a silent omission.
 
@@ -20,7 +20,7 @@ A note on method, because it matters more than the findings. Three things did ne
 
 | Technique | Findings |
 |---|---|
-| **Making the balance executable** — a simulator reading the shipped JSON | F3, F4, F5, F6, F7, F8, F10, F14 |
+| **Making the balance executable** — a simulator reading the shipped JSON | F3, F4, F5, F6, F7, F8, F10, F14, F22 |
 | **Arithmetic on my own prose** — multiplying out claims I had written in words | F13, F14, F17 |
 | **Asking "where does this come from?" of every mechanic** | F11, F12, F15 |
 
@@ -187,6 +187,26 @@ load — a bug invisible until someone noticed their valley gaining time overnig
 ledger, and a documented contract that callers check `LedgerDrift` after restore and refuse a save
 that drifts.
 
+### F22 · The Almanac's own progression was unreachable with the starting ladle ⚠️
+Found while implementing the Almanac, not while designing it. Its habitat-band page required
+observing a crop at **three distinct tempers** — and the numeric temper readout is gated behind two
+such pages.
+
+But a ladle can only place temper at `natural + k · grain`, and the Tier-1 ladle's grain is 0.50. So
+in Hearthfall (τ_natural = 1.00), `table_pea`'s band of 0.60–1.60 admits exactly **two** placements:
+1.00 and 1.50. Same for `hearth_thyme`. Two of the three opening crops could never finish their page,
+which meant **the numeric readout was silently gated behind buying a better ladle** rather than
+arriving around hour four as designed.
+
+**Fixed with a better rule rather than a looser one:** three successful tempers *or* two plus a
+failure — because **you learn an edge by overshooting it.** Planting something where it will not take
+is a real observation and now writes itself into the margin *and* completes the band. The two-plus-a-
+failure route is not a convenience; `sim/tests.py` asserts it is load-bearing for exactly those two
+starting crops.
+
+The test that caught it originally approximated from band *width*; it now enumerates the tempers a
+given ladle can actually reach, which is why it found the real constraint instead of a proxy for it.
+
 ---
 
 ## 3. Findings — accepted, not fixed
@@ -255,9 +275,12 @@ Ten NPCs × four seasons × two in-game years, plus 13 Osha exchanges, plus Pell
 doing the emotional work of the whole theme. The lore bible establishes voice; that is perhaps 3% of
 the writing job.
 
-### A10 · No UI exists
-No inventory screen, no market board, no Almanac, no charm loadout. `docs/09` specifies the *principles*
-(diegetic-first, no minimap, temper shown on the Ladle) but there is no implementation and no wireframe.
+### ~~A10 · No UI exists~~ — **closed**
+Was: `docs/09` specified UI *principles* in five lines and nothing else — no screens, no wireframe, no
+implementation. Now designed in full in `docs/10-USER-INTERFACE.md`, with the Almanac's
+observation model implemented in `Slowglass.Core/Almanac.cs` and an interactive mockup of all five
+surfaces. Closing it immediately produced F22 below, which is the usual pattern: the gap was hiding a
+bug, not just an absence.
 
 ### A11 · Entropy binning is coarse in small basins
 Variance entropy is binned over workable cells only — the Cinderstep has 26 cells across 12 bins, so
@@ -269,7 +292,7 @@ than it should. Wants area-weighting.
 ## 4. Current verification state
 
 ```
-python3 -m sim.tests          43/43 assertions pass
+python3 -m sim.tests          47/47 assertions pass
 python3 -m sim.run            regenerates sim/reports/balance.md from shipped JSON
 python3 tools/csharp_lint.py  clean; verified against 4 planted defects
 ```
@@ -290,11 +313,13 @@ Headline measured results:
 | Processing is the anti-monoculture mechanism | never a loss across 12 cells; up to 3.46× |
 | A drained basin recovers | 118 days from weather alone |
 | Nothing needed is unmakeable | all recipe gates and all 7 Regulator costs satisfiable |
+| Every Almanac page can be completed | all 22 species reach their own depth_max in-band |
+| Every starting crop is learnable with the starting ladle | via 3 tempers, or 2 plus an overshoot |
 
 ## 5. What I would check next, given more time
 
 1. **Playtest conservation.** A5's unknown. Everything else is secondary to it.
-2. **A three-basin vertical slice** (A1), which would also force A7 and A10 to become real.
+2. **A three-basin vertical slice** (A1), which would also force A7 to become real.
 3. **Renormalise Variance** to exclude native-less basins (A3) and area-weight the entropy (A11).
 4. **A consumable cost pass on processing** (A4).
 5. **A second simulator that plays badly** — the current strategies are all competent. I have no model

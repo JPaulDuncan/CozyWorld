@@ -51,7 +51,7 @@ exactly what the antagonist wants, sincerely, for good reasons.
 
 | Path | What's in it |
 |---|---|
-| **`docs/`** | The design. Start with `00-DEVELOPMENT-PLAN.md`, then `01-GAME-DESIGN-DOCUMENT.md`. |
+| **`docs/`** | The design. Start with `00-DEVELOPMENT-PLAN.md`, then `01-GAME-DESIGN-DOCUMENT.md`. The interface is `10-USER-INTERFACE.md`. |
 | **`unity/Slowglass/`** | The Unity project. `Assets/Scripts/Core` is pure C# with zero engine dependencies; `Assets/Scripts/Unity` is thin adapters. |
 | **`unity/.../StreamingAssets/Data/`** | **All tunable numbers.** Single source of truth, read by both C# and the simulator. |
 | **`sim/`** | Python reference simulator + balance test suite. Loads the shipped JSON. |

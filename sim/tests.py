@@ -452,6 +452,59 @@ def t_band_function(c):
     check("band falls off smoothly at the edge", 0.0 < mid < 1.0, f"{mid:.3f}")
 
 
+def t_almanac_is_completable(c):
+    """The Almanac fills in by observation, so every page must be reachable.
+
+    Its top stage ("mastered", which marks the crop's sweet spot with a cross)
+    requires growing one to its full Depth. If a species cannot reach its own
+    depth_max anywhere inside its habitat band, that page can never be finished
+    and the book has a permanent hole in it that no player can close.
+    """
+    unreachable = []
+    for s in c.growable:
+        cr = CropModel(c, s["id"])
+        if cr.max_achievable_depth() < float(s["depth_max"]) - 0.05:
+            unreachable.append(f"{s['id']} caps at {cr.max_achievable_depth():.2f} "
+                               f"of {s['depth_max']}")
+    check("every species page can be completed to 'mastered'",
+          not unreachable, "; ".join(unreachable[:3]))
+
+    # The habitat-band page needs either three distinct tempers inside the band, or
+    # two plus one failure outside it. A ladle can only place tau at
+    # `natural + k*grain`, so this counts the tempers actually REACHABLE rather than
+    # approximating from band width.
+    def reachable(species, grain):
+        natural = float(c.basins[species["basin"]]["tau_natural"])
+        lo, hi = species["band"]
+        hits = 0
+        for k in range(-60, 61):
+            t = round(natural + k * grain, 6)
+            if t > 0 and lo - 1e-9 <= t <= hi + 1e-9:
+                hits += 1
+        return hits
+
+    tier1 = min(l["grain"] for l in c.ladles.values() if l["tier"] == 1)
+    finest = min(l["grain"] for l in c.ladles.values())
+
+    never = [s["id"] for s in c.growable if reachable(s, finest) < 2]
+    check("every band admits at least two placements at full precision",
+          not never, "; ".join(never))
+
+    # With the starting ladle, a stage-0 crop must be learnable by SOME route:
+    # three placements, or two placements plus overshooting the edge once.
+    stuck = [f"{s['id']} ({reachable(s, tier1)} placements)"
+             for s in c.growable
+             if int(s.get("stage", 0)) == 0 and reachable(s, tier1) < 2]
+    check("every stage-0 crop is learnable with the starting ladle",
+          not stuck, "; ".join(stuck))
+
+    two_only = [s["id"] for s in c.growable
+                if int(s.get("stage", 0)) == 0 and reachable(s, tier1) == 2]
+    check("the two-placements-plus-a-failure route is load-bearing, not decorative",
+          len(two_only) > 0,
+          f"{len(two_only)} stage-0 crop(s) depend on it: {', '.join(two_only)}")
+
+
 def t_content_integrity(c):
     ids = [s["id"] for s in c.species.values()]
     check("no duplicate species ids", len(ids) == len(set(ids)))
@@ -476,6 +529,7 @@ def main():
     c = load()
     groups = [
         ("Content integrity", [t_content_integrity, t_band_function, t_reachability]),
+        ("The Almanac fills in by observation", [t_almanac_is_completable]),
         ("Model correctness", [t_closed_forms, t_optima]),
         ("Progression is not soft-locked", [t_depth_gates, t_regulator_chain]),
         ("Economy", [t_saturation, t_chaff_not_purchasable, t_prices_are_derived]),

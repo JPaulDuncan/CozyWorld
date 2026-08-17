@@ -125,3 +125,50 @@ contradicts it flatly. `docs/08` §A1 says so plainly and proposes a three-basin
 
 **Final state:** 43/43 balance assertions pass, linter clean, content tables generated from the JSON
 so they cannot drift from it.
+
+---
+
+## Iteration 3 — The interface
+
+The adversarial review's own gap list had **A10: no UI exists** — `docs/09` gave five lines of
+principle (diegetic-first, no minimap, temper on the ladle) and nothing else. Asked what the interface
+actually is, that was the honest answer: undesigned.
+
+**What the interface turned out to be.** The governing rule wrote itself once stated: *every number
+the UI shows, the player could have learned by looking at the valley.* That makes the UI a convenience
+over cues that already exist rather than the source of truth, and it settles most of the downstream
+questions. The persistent HUD is four elements — marks, the valley's shared clock, and the ladle in
+your hand. Everything else lives in the Almanac, which is a book your character sits down and opens
+while the world keeps running behind it.
+
+The ladle doing double duty as the character sheet is the piece I'm happiest with: fill level is your
+chaff, how fast the liquid sloshes is the local temper, notches on the rim are your precision tier,
+and the charm collar is visible on it. Your entire build is legible on one held object in a
+screenshot, with no panel open.
+
+**F22, found by implementing rather than designing.** `Slowglass.Core/Almanac.cs` models the claim
+that you *write* the Almanac — pages advance from observations, not from quest flags. Its habitat-band
+stage originally required observing a crop at three distinct tempers, and the numeric temper readout
+is gated behind two such pages.
+
+Then the test suite pointed out that a ladle can only place temper at `natural + k · grain`, and the
+starting ladle's grain is 0.50. In Hearthfall that gives `table_pea` exactly two placements inside its
+band. Two of the three opening crops could never finish their page, so the numeric readout was
+silently gated behind buying a better tool rather than arriving around hour four as designed.
+
+The fix is better than the rule it replaced: three successful tempers **or two plus a failure**,
+because you learn an edge by overshooting it. Planting something where it will not take is a real
+observation, and it now both writes a margin note in the player's own hand and completes the band.
+The suite asserts that route is load-bearing rather than decorative — two starting crops depend on it.
+
+Worth noting the test itself was wrong first: it approximated learnability from band *width*, which
+flagged `heather` as broken when it is fine. Rewriting it to enumerate the tempers a given ladle can
+actually reach is what found the real constraint instead of a proxy for it. That is the second time
+this project a test has been the thing that needed fixing.
+
+**Also written:** `docs/10-USER-INTERFACE.md` — the five surfaces, how a player learns temper across
+four staged affordances with no tutorial, the four simultaneous cues for the "nothing is happening"
+state, accessibility as three in-game routes rather than a settings tab, and an explicit anti-pattern
+list. Plus an interactive mockup of all five surfaces.
+
+**State:** 47/47 assertions, linter clean, A10 closed.
