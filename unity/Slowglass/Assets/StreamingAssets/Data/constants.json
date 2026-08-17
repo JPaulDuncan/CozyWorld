@@ -50,6 +50,11 @@
     "_comment_bias": "Valley-wide additive drift on basin natural tau, applied as a target the field relaxes toward. Does NOT create or destroy grains; it is applied by scaling basin budget and is logged as seasonal inflow/outflow."
   },
 
+  "gathered": {
+    "default_depth": 3.0,
+    "_comment": "Clay and other dug/gathered goods have no growth history, so they enter the economy at a fixed Depth."
+  },
+
   "market": {
     "global_demand_floor": 0.22,
     "saturation_decay_model": "halflife",

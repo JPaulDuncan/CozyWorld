@@ -2,43 +2,661 @@
   "$schema": "./schema/species.schema.json",
   "_comment": "31 native species. `band` is the habitat temper window; outside it (plus margin) growth is zero. Growable species also carry T (hours to maturity at tau=1), r (depth accrual), depth_max, and base_yield. Fauna are not growable but DO count toward the Variance score's band-fit term.",
   "_design_note": "Exactly 8 of these 31 have a band containing tau=1.0. Flattening the valley to Even therefore kills 23 of 31. sim/tests.py asserts this count — it is the mechanical statement of the game's thesis.",
-
   "species": [
-    { "id": "table_pea",            "name": "Table-pea",            "basin": "hearthfall", "band": [0.60, 1.60], "growable": true,  "T": 8,   "r": 0.640000, "depth_max": 6.0,  "base_yield": 4, "good": "table_pea",            "tags": ["food", "starter"] },
-    { "id": "ash_pear",             "name": "Ash-pear",             "basin": "hearthfall", "band": [0.50, 1.50], "growable": true,  "T": 60,  "r": 0.104500, "depth_max": 8.0,  "base_yield": 3, "good": "ash_pear",             "tags": ["food", "tree"] },
-    { "id": "hearth_thyme",         "name": "Hearth-thyme",         "basin": "hearthfall", "band": [0.70, 1.80], "growable": true,  "T": 14,  "r": 0.412000, "depth_max": 5.0,  "base_yield": 2, "good": "hearth_thyme",         "tags": ["herb", "starter"] },
-    { "id": "roof_lichen",          "name": "Roof-lichen",          "basin": "hearthfall", "band": [0.40, 1.20], "growable": true,  "T": 200, "r": 0.020500, "depth_max": 7.0,  "base_yield": 6, "good": "roof_lichen",          "tags": ["dye", "slow"] },
-
-    { "id": "century_fruit",        "name": "Century-fruit",        "basin": "rimewick",   "band": [0.05, 0.22], "growable": true,  "T": 260, "r": 0.002462, "depth_max": 10.0, "base_yield": 2, "good": "century_fruit",        "tags": ["food", "deep", "gate"] },
-    { "id": "glacier_glass_lichen", "name": "Glacier-glass lichen", "basin": "rimewick",   "band": [0.06, 0.30], "growable": true,  "T": 220, "r": 0.002143, "depth_max": 9.0,  "base_yield": 2, "good": "glacier_glass",        "tags": ["material", "deep", "gate"] },
-    { "id": "rime_moss",            "name": "Rime-moss",            "basin": "rimewick",   "band": [0.10, 0.45], "growable": true,  "T": 130, "r": 0.006731, "depth_max": 7.0,  "base_yield": 8, "good": "rime_moss",            "tags": ["material", "slow"] },
-    { "id": "snowbell",             "name": "Snowbell",             "basin": "rimewick",   "band": [0.12, 0.40], "growable": true,  "T": 110, "r": 0.008082, "depth_max": 6.0,  "base_yield": 3, "good": "snowbell",             "tags": ["flower", "gift"] },
-    { "id": "deepwort",             "name": "Deepwort",             "basin": "rimewick",   "band": [0.08, 0.35], "growable": true,  "T": 200, "r": 0.003578, "depth_max": 8.0,  "base_yield": 4, "good": "deepwort",             "tags": ["herb", "deep"] },
-    { "id": "slow_hare",            "name": "Slow hare",            "basin": "rimewick",   "band": [0.15, 0.50], "growable": false, "tags": ["fauna"] },
-
-    { "id": "ashweed",              "name": "Ashweed",              "basin": "cinderstep", "band": [1.80, 5.00], "growable": true,  "T": 3,   "r": 5.196000, "depth_max": 3.0,  "base_yield": 6, "good": "ashweed",              "tags": ["fibre", "fast"] },
-    { "id": "quickvine",            "name": "Quickvine",            "basin": "cinderstep", "band": [2.00, 5.50], "growable": true,  "T": 5,   "r": 4.389000, "depth_max": 3.5,  "base_yield": 5, "good": "quickvine",            "tags": ["fibre", "fast"] },
-    { "id": "blister_melon",        "name": "Blister-melon",        "basin": "cinderstep", "band": [2.20, 4.50], "growable": true,  "T": 9,   "r": 2.544000, "depth_max": 4.0,  "base_yield": 3, "good": "blister_melon",        "tags": ["food", "fast"] },
-    { "id": "tenday_oak",           "name": "Tenday oak",           "basin": "cinderstep", "band": [2.80, 6.00], "growable": true,  "T": 48,  "r": 1.000000, "depth_max": 6.0,  "base_yield": 8, "good": "tenday_wood",          "tags": ["timber", "fuel", "gate"] },
-    { "id": "emberkin",             "name": "Emberkin",             "basin": "cinderstep", "band": [3.00, 6.50], "growable": true,  "T": 6,   "r": 4.773000, "depth_max": 3.0,  "base_yield": 4, "good": "emberkin",             "tags": ["mineral", "fast"] },
-    { "id": "kettle_fly",           "name": "Kettle-fly",           "basin": "cinderstep", "band": [1.60, 4.00], "growable": false, "tags": ["fauna"] },
-
-    { "id": "sough_reed",           "name": "Sough-reed",           "basin": "sough",      "band": [1.10, 1.90], "growable": true,  "T": 24,  "r": 0.345000, "depth_max": 5.0,  "base_yield": 6, "good": "sough_reed",           "tags": ["dye", "fibre"] },
-    { "id": "drowned_pear",         "name": "Drowned-pear",         "basin": "sough",      "band": [1.05, 1.75], "growable": true,  "T": 110, "r": 0.094300, "depth_max": 7.0,  "base_yield": 4, "good": "drowned_pear",         "tags": ["food", "tree"] },
-    { "id": "water_thyme",          "name": "Water-thyme",          "basin": "sough",      "band": [0.70, 1.50], "growable": true,  "T": 20,  "r": 0.250000, "depth_max": 5.0,  "base_yield": 3, "good": "water_thyme",          "tags": ["herb"] },
-    { "id": "fen_iris",             "name": "Fen-iris",             "basin": "sough",      "band": [1.10, 2.00], "growable": true,  "T": 36,  "r": 0.306000, "depth_max": 6.0,  "base_yield": 3, "good": "fen_iris",             "tags": ["dye", "gift"] },
-    { "id": "breath_mussel",        "name": "Breath-mussel",        "basin": "sough",      "band": [1.20, 2.20], "growable": false, "tags": ["fauna"] },
-    { "id": "heron",                "name": "Heron",                "basin": "sough",      "band": [1.15, 2.40], "growable": false, "tags": ["fauna"] },
-
-    { "id": "hollow_fungus",        "name": "Hollow-fungus",        "basin": "bellhollow", "band": [0.40, 0.95], "growable": true,  "T": 70,  "r": 0.044900, "depth_max": 6.0,  "base_yield": 5, "good": "hollow_fungus",        "tags": ["food", "light"] },
-    { "id": "tube_nitre",           "name": "Tube-nitre",           "basin": "bellhollow", "band": [0.20, 0.80], "growable": true,  "T": 180, "r": 0.011740, "depth_max": 7.0,  "base_yield": 4, "good": "tube_nitre",           "tags": ["mineral", "gate"] },
-    { "id": "cave_cricket",         "name": "Cave-cricket",         "basin": "bellhollow", "band": [0.50, 0.98], "growable": false, "tags": ["fauna"] },
-    { "id": "blind_newt",           "name": "Blind newt",           "basin": "bellhollow", "band": [0.35, 0.90], "growable": false, "tags": ["fauna"] },
-
-    { "id": "heather",              "name": "Heather",              "basin": "weft",       "band": [0.55, 1.70], "growable": true,  "T": 90,  "r": 0.066700, "depth_max": 6.0,  "base_yield": 5, "good": "heather",              "tags": ["flower", "brew"] },
-    { "id": "cotton_sedge",         "name": "Cotton-sedge",         "basin": "weft",       "band": [0.60, 1.90], "growable": true,  "T": 40,  "r": 0.164000, "depth_max": 5.0,  "base_yield": 4, "good": "cotton_sedge",         "tags": ["fibre"] },
-    { "id": "curlew",               "name": "Curlew",               "basin": "weft",       "band": [0.50, 2.00], "growable": false, "tags": ["fauna"] },
-    { "id": "chaff_moth",           "name": "Chaff-moth",           "basin": "weft",       "band": [1.05, 2.60], "growable": false, "tags": ["fauna", "indicator"] },
-    { "id": "weft_pony",            "name": "Weft pony",            "basin": "weft",       "band": [1.02, 1.80], "growable": false, "tags": ["fauna"] }
-  ]
+    {
+      "id": "table_pea",
+      "name": "Table-pea",
+      "basin": "hearthfall",
+      "band": [
+        0.6,
+        1.6
+      ],
+      "growable": true,
+      "T": 8,
+      "r": 0.64,
+      "depth_max": 6.0,
+      "base_yield": 4,
+      "good": "table_pea",
+      "tags": [
+        "food",
+        "starter"
+      ],
+      "stage": 0,
+      "unlock": null
+    },
+    {
+      "id": "ash_pear",
+      "name": "Ash-pear",
+      "basin": "hearthfall",
+      "band": [
+        0.5,
+        1.5
+      ],
+      "growable": true,
+      "T": 60,
+      "r": 0.1045,
+      "depth_max": 8.0,
+      "base_yield": 3,
+      "good": "ash_pear",
+      "tags": [
+        "food",
+        "tree"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "berrin_cove",
+        "level": 1
+      }
+    },
+    {
+      "id": "hearth_thyme",
+      "name": "Hearth-thyme",
+      "basin": "hearthfall",
+      "band": [
+        0.7,
+        1.8
+      ],
+      "growable": true,
+      "T": 14,
+      "r": 0.412,
+      "depth_max": 5.0,
+      "base_yield": 2,
+      "good": "hearth_thyme",
+      "tags": [
+        "herb",
+        "starter"
+      ],
+      "stage": 0,
+      "unlock": null
+    },
+    {
+      "id": "roof_lichen",
+      "name": "Roof-lichen",
+      "basin": "hearthfall",
+      "band": [
+        0.4,
+        1.2
+      ],
+      "growable": true,
+      "T": 200,
+      "r": 0.0205,
+      "depth_max": 7.0,
+      "base_yield": 6,
+      "good": "roof_lichen",
+      "tags": [
+        "dye",
+        "slow"
+      ],
+      "stage": 2,
+      "unlock": {
+        "type": "ladle",
+        "tier": 2
+      }
+    },
+    {
+      "id": "century_fruit",
+      "name": "Century-fruit",
+      "basin": "rimewick",
+      "band": [
+        0.05,
+        0.22
+      ],
+      "growable": true,
+      "T": 260,
+      "r": 0.002462,
+      "depth_max": 10.0,
+      "base_yield": 2,
+      "good": "century_fruit",
+      "tags": [
+        "food",
+        "deep",
+        "gate"
+      ],
+      "stage": 3,
+      "unlock": {
+        "type": "regard",
+        "npc": "grandmother_tuil",
+        "level": 5
+      }
+    },
+    {
+      "id": "glacier_glass_lichen",
+      "name": "Glacier-glass lichen",
+      "basin": "rimewick",
+      "band": [
+        0.06,
+        0.3
+      ],
+      "growable": true,
+      "T": 220,
+      "r": 0.002143,
+      "depth_max": 9.0,
+      "base_yield": 2,
+      "good": "glacier_glass",
+      "tags": [
+        "material",
+        "deep",
+        "gate"
+      ],
+      "stage": 3,
+      "unlock": {
+        "type": "regard",
+        "npc": "grandmother_tuil",
+        "level": 4
+      }
+    },
+    {
+      "id": "rime_moss",
+      "name": "Rime-moss",
+      "basin": "rimewick",
+      "band": [
+        0.1,
+        0.45
+      ],
+      "growable": true,
+      "T": 130,
+      "r": 0.006731,
+      "depth_max": 7.0,
+      "base_yield": 8,
+      "good": "rime_moss",
+      "tags": [
+        "material",
+        "slow",
+        "deep"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "grandmother_tuil",
+        "level": 1
+      }
+    },
+    {
+      "id": "snowbell",
+      "name": "Snowbell",
+      "basin": "rimewick",
+      "band": [
+        0.12,
+        0.4
+      ],
+      "growable": true,
+      "T": 110,
+      "r": 0.008082,
+      "depth_max": 6.0,
+      "base_yield": 3,
+      "good": "snowbell",
+      "tags": [
+        "flower",
+        "gift",
+        "deep"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "grandmother_tuil",
+        "level": 1
+      }
+    },
+    {
+      "id": "deepwort",
+      "name": "Deepwort",
+      "basin": "rimewick",
+      "band": [
+        0.08,
+        0.35
+      ],
+      "growable": true,
+      "T": 200,
+      "r": 0.003578,
+      "depth_max": 8.0,
+      "base_yield": 4,
+      "good": "deepwort",
+      "tags": [
+        "herb",
+        "deep"
+      ],
+      "stage": 2,
+      "unlock": {
+        "type": "regard",
+        "npc": "grandmother_tuil",
+        "level": 3
+      }
+    },
+    {
+      "id": "slow_hare",
+      "name": "Slow hare",
+      "basin": "rimewick",
+      "band": [
+        0.15,
+        0.5
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "ashweed",
+      "name": "Ashweed",
+      "basin": "cinderstep",
+      "band": [
+        1.8,
+        5.0
+      ],
+      "growable": true,
+      "T": 3,
+      "r": 5.196,
+      "depth_max": 3.0,
+      "base_yield": 6,
+      "good": "ashweed",
+      "tags": [
+        "fibre",
+        "fast"
+      ],
+      "stage": 0,
+      "unlock": null
+    },
+    {
+      "id": "quickvine",
+      "name": "Quickvine",
+      "basin": "cinderstep",
+      "band": [
+        2.0,
+        5.5
+      ],
+      "growable": true,
+      "T": 5,
+      "r": 4.389,
+      "depth_max": 3.5,
+      "base_yield": 5,
+      "good": "quickvine",
+      "tags": [
+        "fibre",
+        "fast"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "muri_ashgate",
+        "level": 1
+      }
+    },
+    {
+      "id": "blister_melon",
+      "name": "Blister-melon",
+      "basin": "cinderstep",
+      "band": [
+        2.2,
+        4.5
+      ],
+      "growable": true,
+      "T": 9,
+      "r": 2.544,
+      "depth_max": 4.0,
+      "base_yield": 3,
+      "good": "blister_melon",
+      "tags": [
+        "food",
+        "fast"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "muri_ashgate",
+        "level": 3
+      }
+    },
+    {
+      "id": "tenday_oak",
+      "name": "Tenday oak",
+      "basin": "cinderstep",
+      "band": [
+        2.8,
+        6.0
+      ],
+      "growable": true,
+      "T": 48,
+      "r": 1.0,
+      "depth_max": 6.0,
+      "base_yield": 8,
+      "good": "tenday_wood",
+      "tags": [
+        "timber",
+        "fuel",
+        "gate"
+      ],
+      "stage": 2,
+      "unlock": {
+        "type": "regard",
+        "npc": "muri_ashgate",
+        "level": 4
+      }
+    },
+    {
+      "id": "emberkin",
+      "name": "Emberkin",
+      "basin": "cinderstep",
+      "band": [
+        3.0,
+        6.5
+      ],
+      "growable": true,
+      "T": 6,
+      "r": 4.773,
+      "depth_max": 3.0,
+      "base_yield": 4,
+      "good": "emberkin",
+      "tags": [
+        "mineral",
+        "fast"
+      ],
+      "stage": 2,
+      "unlock": {
+        "type": "regulator",
+        "id": "damper"
+      }
+    },
+    {
+      "id": "kettle_fly",
+      "name": "Kettle-fly",
+      "basin": "cinderstep",
+      "band": [
+        1.6,
+        4.0
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "sough_reed",
+      "name": "Sough-reed",
+      "basin": "sough",
+      "band": [
+        1.1,
+        1.9
+      ],
+      "growable": true,
+      "T": 24,
+      "r": 0.345,
+      "depth_max": 5.0,
+      "base_yield": 6,
+      "good": "sough_reed",
+      "tags": [
+        "dye",
+        "fibre"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "halda_fen",
+        "level": 1
+      }
+    },
+    {
+      "id": "drowned_pear",
+      "name": "Drowned-pear",
+      "basin": "sough",
+      "band": [
+        1.05,
+        1.75
+      ],
+      "growable": true,
+      "T": 110,
+      "r": 0.0943,
+      "depth_max": 7.0,
+      "base_yield": 4,
+      "good": "drowned_pear",
+      "tags": [
+        "food",
+        "tree"
+      ],
+      "stage": 3,
+      "unlock": {
+        "type": "regard",
+        "npc": "halda_fen",
+        "level": 4
+      }
+    },
+    {
+      "id": "water_thyme",
+      "name": "Water-thyme",
+      "basin": "sough",
+      "band": [
+        0.7,
+        1.5
+      ],
+      "growable": true,
+      "T": 20,
+      "r": 0.25,
+      "depth_max": 5.0,
+      "base_yield": 3,
+      "good": "water_thyme",
+      "tags": [
+        "herb"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "halda_fen",
+        "level": 1
+      }
+    },
+    {
+      "id": "fen_iris",
+      "name": "Fen-iris",
+      "basin": "sough",
+      "band": [
+        1.1,
+        2.0
+      ],
+      "growable": true,
+      "T": 36,
+      "r": 0.306,
+      "depth_max": 6.0,
+      "base_yield": 3,
+      "good": "fen_iris",
+      "tags": [
+        "dye",
+        "gift"
+      ],
+      "stage": 2,
+      "unlock": {
+        "type": "regard",
+        "npc": "halda_fen",
+        "level": 3
+      }
+    },
+    {
+      "id": "breath_mussel",
+      "name": "Breath-mussel",
+      "basin": "sough",
+      "band": [
+        1.2,
+        2.2
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "heron",
+      "name": "Heron",
+      "basin": "sough",
+      "band": [
+        1.15,
+        2.4
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "hollow_fungus",
+      "name": "Hollow-fungus",
+      "basin": "bellhollow",
+      "band": [
+        0.4,
+        0.95
+      ],
+      "growable": true,
+      "T": 70,
+      "r": 0.0449,
+      "depth_max": 6.0,
+      "base_yield": 5,
+      "good": "hollow_fungus",
+      "tags": [
+        "food",
+        "light"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "wen_slate",
+        "level": 1
+      }
+    },
+    {
+      "id": "tube_nitre",
+      "name": "Tube-nitre",
+      "basin": "bellhollow",
+      "band": [
+        0.2,
+        0.8
+      ],
+      "growable": true,
+      "T": 180,
+      "r": 0.01174,
+      "depth_max": 7.0,
+      "base_yield": 4,
+      "good": "tube_nitre",
+      "tags": [
+        "mineral",
+        "gate"
+      ],
+      "stage": 3,
+      "unlock": {
+        "type": "regard",
+        "npc": "wen_slate",
+        "level": 3
+      }
+    },
+    {
+      "id": "cave_cricket",
+      "name": "Cave-cricket",
+      "basin": "bellhollow",
+      "band": [
+        0.5,
+        0.98
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "blind_newt",
+      "name": "Blind newt",
+      "basin": "bellhollow",
+      "band": [
+        0.35,
+        0.9
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "heather",
+      "name": "Heather",
+      "basin": "weft",
+      "band": [
+        0.55,
+        1.7
+      ],
+      "growable": true,
+      "T": 90,
+      "r": 0.0667,
+      "depth_max": 6.0,
+      "base_yield": 5,
+      "good": "heather",
+      "tags": [
+        "flower",
+        "brew"
+      ],
+      "stage": 0,
+      "unlock": null
+    },
+    {
+      "id": "cotton_sedge",
+      "name": "Cotton-sedge",
+      "basin": "weft",
+      "band": [
+        0.6,
+        1.9
+      ],
+      "growable": true,
+      "T": 40,
+      "r": 0.164,
+      "depth_max": 5.0,
+      "base_yield": 4,
+      "good": "cotton_sedge",
+      "tags": [
+        "fibre"
+      ],
+      "stage": 1,
+      "unlock": {
+        "type": "regard",
+        "npc": "chaffherd",
+        "level": 1
+      }
+    },
+    {
+      "id": "curlew",
+      "name": "Curlew",
+      "basin": "weft",
+      "band": [
+        0.5,
+        2.0
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    },
+    {
+      "id": "chaff_moth",
+      "name": "Chaff-moth",
+      "basin": "weft",
+      "band": [
+        1.05,
+        2.6
+      ],
+      "growable": false,
+      "tags": [
+        "fauna",
+        "indicator"
+      ]
+    },
+    {
+      "id": "weft_pony",
+      "name": "Weft pony",
+      "basin": "weft",
+      "band": [
+        1.02,
+        1.8
+      ],
+      "growable": false,
+      "tags": [
+        "fauna"
+      ]
+    }
+  ],
+  "_stage_note": "`stage` is when a crop becomes available (0 = first hour). Crops available at the same time must earn comparable marks/hour, or the player has one obvious choice instead of a portfolio. sim/tune.py derives base prices from a per-stage target rate for exactly this reason. `unlock` is the diegetic gate.",
+  "_deep_tag_note": "The `deep` tag is a PRICING lever, not flavour: sim/tune.py scales deep crops to 40% of their stage's target marks/hour. Every Rimewick crop carries it, because the Rimewick is where you spend patience for Depth gates, not where you earn. rime_moss and snowbell were missing it and made the Rimewick the richest basin in the valley — the exact inversion of the design."
 }

@@ -151,7 +151,7 @@ Normalised so a Depth-5 item sells for exactly `base_g`. Depth 10 is `(2)^1.6 �
 `(0.2)^1.6 ≈ 0.076×` — shallow goods are nearly worthless, which is correct: nobody wants a pear that
 grew in four hours.
 
-### 4.2 Demand decay — the anti-grind mechanism
+### 4.2 Demand decay — and what it does *not* do
 
 Each good carries a **saturation** value:
 
@@ -161,17 +161,40 @@ Each good carries a **saturation** value:
   demand_g = clamp( 1 / (1 + sat_g / K_g),  floor_g,  1.0 )
 ```
 
-`K_g` is the saturation constant (units before price halves) and `halflife_g` is typically 3–6 days.
-`floor_g` is 0.22–0.35, so a saturated market still pays something — you are never punished for
-harvesting, only for monoliths.
+`K_g` is units before price halves, `halflife_g` is 3–6 days, `floor_g` is
+0.14–0.18 so a saturated market still pays something — you are never punished for
+harvesting.
 
-**What this kills:** the classic cozy-game degenerate loop of finding the single most profitable crop
-and planting nothing else forever. Sell twelve ash-pears in a week and the thirteenth is worth 31% of
-the first.
+**What it does:** sell 4×K of anything and the next one is worth ≤50% of the first.
+Flooding one market is genuinely bad.
 
-**What this rewards:** portfolio breadth, and *processing* — a pear and a pear-brandy are different
-goods with independent saturation, so value-adding is a real dodge around your own saturation. That's
-the intended, discoverable, satisfying answer.
+**What it does NOT do, and I originally claimed it did:** saturation alone does
+not defeat monoculture on a large farm. Once *every* good you produce is pinned
+at its floor, the ratio between them is unchanged — so the highest-rate crop
+still wins by exactly its rate advantage. I asserted the opposite here before the
+simulator was written; `sim/` disproved it in about four seconds. See `docs/08`
+Finding-4.
+
+### 4.2b Processing — what actually defeats monoculture
+
+**A pear and a pear-brandy saturate independently.** That is the real mechanism,
+and it is much stronger than demand decay:
+
+- Your raw crop floods its own market and pins at `floor ≈ 0.15`.
+- Its processed form enters a **fresh** saturation pool at demand 1.0.
+- So the first move is worth roughly `1/floor ≈ 6×`, throttled by workshop slots.
+
+Measured over 60 in-game days across every basin and progression stage
+(`sim/reports/balance.md`): processing **never loses** to selling raw (12 of 12
+basin/stage cells), and is worth up to **4.17×**. A diversified farm beats a
+monoculture once both are processing, because a portfolio has more distinct
+recipes open to it than a single crop does.
+
+The balance lever is therefore **workshop slots**, not the demand curve. Three
+slots is the shipped value.
+
+This is a better economy than the one I designed on paper, and I only found it by
+refusing to believe a simulator result.
 
 ### 4.3 Standing orders
 
@@ -225,11 +248,12 @@ Written before the adversarial pass so the pass can check my homework.
 
 | Exploit | Stopped by |
 |---|---|
-| "Farm one high-value crop forever" | Demand saturation (§4.2) |
+| "Farm one high-value crop forever" | Demand saturation caps it (§4.2); **processing is what actually beats it** (§4.2b) |
 | "Buy time with money" | 15× chaff spread + carry cap (§1) |
 | "Make everything fast, print goods" | Conservation (§3) |
 | "Stockpile in a fast basin and dump" | Storage decay in Cinderstep; goods lose Depth |
 | "Sit at τ=0.05 forever, sell only Depth-10" | Habitat bands (§2.1) — almost nothing grows there; and `τ_cap` says it's rate-negative |
+| "Push every crop to the fast edge of its band" | **Allowed, and it out-earns a portfolio by up to 67%** — and produces Depth-2.9 material that cannot become annealing glaze, so it cannot mend the Rime Governor or open the Kiln. A trap the game sets deliberately, verified as a trap in `sim/tests.py`. |
 | "Rush the whole game at high τ" | You age. Pell notices. Osha gives you worse questions (`docs/03` §5) |
 | "Ignore temper entirely, just farm at τ=1" | Bands: 19 of 31 species can't grow at τ=1. You'd have a third of the content. |
 | "Infinite chaff from ladle spill loops" | Spill is a *loss*, not a duplication. Conservation is enforced at the field level, not per-transaction. |
