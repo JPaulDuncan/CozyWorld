@@ -4,16 +4,21 @@ I attacked this design as three hostile readers: a **balance exploiter** looking
 trivialises the game, a **new player** who will bounce off anything unexplained, and a **shipping
 producer** asking what this actually costs to build.
 
-Twenty-three findings were real. Every one is listed below with what happened to it. Ten more were
+Twenty-four findings were real. Every one is listed below with what happened to it. Ten more were
 found and *not* fixed; those are in §3 with reasons, because an honest "accepted, deferred" is worth
 more than a silent omission.
 
-**Three of these would have been shipping disasters** (F3, F11 and F23). None was found by reading the
+**Four of these would have been shipping disasters** (F3, F11, F23 and F24). None was found by reading the
 design. F3 was found by the simulator; F11 by asking "where does this temper come from?" about a charm
 I had already written, reviewed and committed; and **F23 by a user telling me the gameplay was not
 obvious, which it was not.** The third is the one worth dwelling on: it was not an oversight but a
 position I had argued for in a document, and no amount of re-reading that document would have found
 it. Auditing the design against *what it demands of a player* did.
+
+F24 is the most embarrassing and the most instructive: I published an interactive page three times
+without once looking at it render. It was blank. The lesson is not "be more careful" — it is that
+**a claim about something visual is not verified until it has been looked at**, and that is now a
+tool (`tools/render_check.py`) rather than an intention.
 
 ---
 
@@ -27,6 +32,7 @@ A note on method, because it matters more than the findings. Three things did ne
 | **Arithmetic on my own prose** — multiplying out claims I had written in words | F13, F14, F17 |
 | **Asking "where does this come from?" of every mechanic** | F11, F12, F15 |
 | **Auditing a system against what it DEMANDS rather than what it says** | F22, F23 |
+| **Actually looking at the output** — screenshots, console errors | F24 |
 
 Reading the documents carefully found almost nothing. Running them found everything.
 
@@ -248,6 +254,42 @@ withheld, and every teacher, crop and basin referenced actually existing.
 
 The anti-pattern list now says what it should have said: *no tooltips* stands, because floating hover
 text is bad here — but **explicit teaching is not a tooltip**, and the game does a great deal of it.
+
+### F24 · The published interface artifact was completely blank ⚠️
+**Severity: critical, and entirely self-inflicted.** A user said "the HUD is blank." It was — the
+whole page was a flat dark rectangle with no HUD, no valley, and no controls bar.
+
+Cause: a patch script anchored on `      <!-- controls -->` (six spaces) when the file had four.
+`str.replace` matched nothing, **returned the string unchanged, and wrote it back happily.** The
+first-week panel `<div>` was never inserted, so `renderWeek()` dereferenced null, and the exception
+killed the rest of the boot sequence — canvas sizing, every render call, the controls builder, and
+the animation loop. Every tab was dead, not just the first.
+
+**The real failure is that I published an interactive visual artifact three times without ever
+looking at it render.** No screenshot, no console check. The design was reasoned about carefully and
+never once observed. That is the same category as F9 (trusting a simulator I had not verified), and I
+had already written that finding up.
+
+**Fixed, in three parts:**
+
+1. `tools/render_check.py` — renders any HTML page in the bundled Chromium, captures uncaught
+   exceptions and unhandled rejections, flags canvases with a zero backing store, and screenshots
+   every tab. No npm, no Playwright. It found two further real bugs the moment it existed.
+2. Patch scripts now use a guarded `sub()` that **raises if the anchor does not match exactly once**.
+   It caught two more bad anchors of mine within minutes, including one in the very next edit.
+3. An art pass, once the page could actually be seen: the HUD text was pale cream on a pale overcast
+   sky and effectively illegible in light theme (now a bottom scrim and text-shadow, which is what
+   shipping games do); the ladle rendered as a black frying pan (now fired clay with a visible fill);
+   there was not a single lit window in a game whose art bible says *the warmth comes from windows and
+   kilns, not the sun*; and Kettle the cat was sitting on the laundry line.
+
+**Two bugs found by the new tool, not by reading:**
+
+- **`kilnCanvas` had a zero backing store.** It was sized at boot while its panel was `display:none`,
+  so `getBoundingClientRect()` returned 0×0 and nothing ever re-measured it. The firing-curve tab was
+  permanently blank. Nobody would have noticed without opening that tab and looking.
+- **My first fix for that caused a fresh instance of the same bug** — re-sizing *all* canvases on tab
+  switch zeroed whichever were currently hidden. Caught on the very next run, before shipping.
 
 ---
 

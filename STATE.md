@@ -18,6 +18,7 @@
 | .NET SDK available? | **No** — `dot.net` blocked by agent proxy (HTTP 403 CONNECT) |
 | Python | 3.11.15 ✅ |
 | Node | 22.22.2 ✅ |
+| Chromium | ✅ at `/opt/pw-browsers/chromium-1194/chrome-linux/chrome` — drive it via CLI flags; the Playwright npm package is NOT installed |
 | Consequence | C# cannot be compiled in this environment. Verification strategy is: (a) all balance logic lives in **pure C# with no UnityEngine dependency**, (b) all tunable numbers live in **JSON**, (c) a **Python reference simulator reads the same JSON** and asserts balance properties, (d) a **hand-written static C# linter** checks structure/type-resolution. Limits of this are stated honestly in `docs/08-ADVERSARIAL-REVIEW.md`. |
 
 ---
@@ -36,6 +37,7 @@
 | 7 | Commit, push | ✅ done | branch pushed |
 | 8 | User interface design + Almanac observation model | ✅ done | `docs/10`, `Core/Almanac.cs` — closed gap A10, produced F22 |
 | 9 | Tutorial & onboarding | ✅ done | `docs/11`, `tutorial.json`, `Core/Tutorial.cs` — F23; coverage went 1/14 → 14/14 |
+| 10 | Artifact render verification | ✅ done | `tools/render_check.py` — F24; the published UI page was blank |
 
 ---
 
@@ -46,6 +48,7 @@ python3 -m sim.tests                  # 67/67 assertions over the shipped JSON
 python3 -m sim.run                    # regenerates sim/reports/balance.md
 python3 tools/csharp_lint.py unity/   # clean
 python3 tools/gen_content_tables.py   # regenerates docs/07 from the JSON
+python3 tools/render_check.py page.html --click '.tab'   # render, catch JS errors, screenshot
 python3 -m sim.tune --write           # re-derives all base prices after a species change
 ```
 

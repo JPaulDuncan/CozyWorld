@@ -225,3 +225,46 @@ documents are very good at hiding the difference between a position and a design
 **Still unverified, and it is the whole thing:** whether Day 3 lands. If *"why did my mum's beans go
 slow?"* does not teach conservation, the strategy layer never lands either. That is now the highest-
 value playtest in the project and it is one question to one person.
+
+---
+
+## Iteration 5 — The blank HUD
+
+A user said: *"The HUD is blank."* It was. The whole published page was a flat dark rectangle — no
+HUD, no valley, no controls bar, and every tab equally dead.
+
+**Cause.** The patch script that added the tutorial tab anchored on `      <!-- controls -->` with six
+spaces of indent; the file had four. `str.replace` matched nothing, returned the string unchanged, and
+wrote it back without complaint. The first-week panel `<div>` was never inserted, `renderWeek()` hit
+null, and that exception killed everything after it in the boot sequence — canvas sizing, all five
+render calls, the controls builder, the animation loop.
+
+**The actual failure is worse than the bug.** I published an interactive visual artifact three times
+and never once looked at it render. Not a screenshot, not a console check. I had already written up F9
+— trusting a simulator I hadn't verified — and then did the same thing in a different medium.
+
+So the fix is a tool, not a resolution. `tools/render_check.py` drives the Chromium that ships with
+this environment (no npm, no Playwright), captures uncaught exceptions and unhandled rejections, flags
+canvases with a zero backing store, and screenshots each tab. It earned its keep immediately:
+
+- **`kilnCanvas` had a zero backing store.** Sized at boot while its panel was `display:none`, so its
+  rect was 0×0 and nothing re-measured it. The firing-curve tab was permanently blank — invisible
+  unless someone opened that specific tab and looked at it.
+- **My first fix for that reproduced the same bug in the opposite direction:** re-sizing every canvas
+  on tab switch zeroes whichever ones are currently hidden. Caught on the next run.
+
+I also changed how I patch files. Every `sub()` now raises if its anchor doesn't match exactly once.
+It caught two more bad anchors of mine within minutes — one of them in the very next edit I made.
+
+**Then the art pass, which was only possible once I could see the thing.** The HUD text was pale cream
+on a pale overcast sky and genuinely illegible in light theme; it now has a bottom scrim and a text
+shadow, which is what shipping games do and what I should have done first. The ladle rendered as a
+black frying pan and is now fired clay with a visible gold fill. There was not one lit window in a
+valley whose art bible says *the warmth comes from windows and kilns, not the sun* — adding them did
+more for the image than anything else. Kettle the cat was sitting on the laundry line. The terrace was
+empty in a farming game, so it now has crop plots whose idle sway runs at the local temper, which is
+the ambient-motion cue the design has been claiming since docs/09.
+
+**Method note.** Every finding this project has produced came from running, measuring or looking at
+something — never from re-reading. That is now four separate times, and I have stopped treating it as
+a coincidence.
